@@ -24,16 +24,40 @@ const pic = (src, cls) => `<img class="${cls || ''}" src="${S}${src}" alt="">`;
 const slides = [];
 const add = (cls, inner) => slides.push(`<section class="slide ${cls}">${inner}</section>`);
 
-/* ---- 1. cover ---------------------------------------------------- */
+/* the marks of the tools she works in. The official glyphs are INLINED here
+   rather than used as a CSS mask: a mask that points at another file is
+   blocked under file://, which is where this is printed from. */
+const toolTiles = KIT.KIT.TOOLS.map(t => {
+  let mark;
+  if (t.glyph) {
+    const svg = fs.readFileSync(path.join(root, 'site', t.glyph.replace('../', '')), 'utf8')
+      .replace(/<\?xml[^>]*\?>/, '');
+    mark = `<span class="tm" style="color:${t.color}">${svg}</span>`;
+  } else if (t.icon) {
+    mark = `<img class="tm" src="${S}${t.icon}" alt="">`;
+  } else {
+    mark = `<span class="tm letter">${esc(t.mark)}</span>`;
+  }
+  return `<li>${mark}<span>${esc(t.name)}</span></li>`;
+}).join('');
+
+const QR = fs.readFileSync(path.join(here, 'qr.svg'), 'utf8').replace(/<\?xml[^>]*\?>/, '');
+
+/* ---- 1. cover: the site's address is here, so the last slide is free --- */
 add('s-cover', `
-  <p class="eyebrow">Nathania Jocelyn Lie</p>
-  <h1 class="big">Portfolio</h1>
-  <div class="cover-row">
+  <div class="cover-text">
+    <p class="eyebrow">Nathania Jocelyn Lie</p>
+    <h1 class="big">Portfolio</h1>
     <p class="lede">Information &amp; Interaction Design<br>Yonsei University, Underwood International College</p>
     <p class="meta">2026 · Seoul</p>
+  </div>
+  <div class="cover-card">
+    <figure class="qr">${QR}</figure>
+    <p class="url">${URL_LIVE.replace(/^https:\/\//, '')}</p>
+    <p class="meta">Scan to open the live site</p>
   </div>`);
 
-/* ---- 2. about ---------------------------------------------------- */
+/* ---- 2. about, with the tools she works in ----------------------- */
 add('s-about', `
   <figure class="portrait">${pic('media/portrait.jpg')}</figure>
   <div class="about-text">
@@ -42,35 +66,15 @@ add('s-about', `
     <p>An undergraduate at Yonsei University majoring in Information and Interaction
       Design. I work across graphic design, interaction design and visual storytelling &mdash;
       from still work to interactive tools that turn ideas into cohesive visual systems.</p>
-    <p>I enjoy exploring creative possibilities, experimenting with different techniques,
-      and bringing ideas to life through design.</p>
+    <p>I work with AI-assisted tools throughout, each one driven from Claude Code through
+      its MCP server, so the work is written as much as drawn.</p>
     <ul class="tags"><li>Graphic design</li><li>Interaction design</li><li>Visual storytelling</li></ul>
+    <ul class="tools">${toolTiles}</ul>
   </div>`);
-
-/* ---- 3. approach ------------------------------------------------- */
-const toolTiles = KIT.KIT.TOOLS.map(t => {
-  const mark = t.glyph
-    ? `<span class="tm glyph" style="--g:url(${S}${t.glyph.replace('../', '')});--b:${t.color}"></span>`
-    : t.icon ? `<img class="tm" src="${S}${t.icon}" alt="">`
-      : `<span class="tm letter">${esc(t.mark)}</span>`;
-  return `<li>${mark}<span>${esc(t.name)}</span></li>`;
-}).join('');
-add('s-approach', `
-  <p class="eyebrow">Approach</p>
-  <h2 class="lead">A design is a system, not a picture.</h2>
-  <div class="two">
-    <p>Each piece starts from one set of decisions &mdash; palette, type, proportion &mdash; and
-      every output is made from those same rules rather than redrawn by hand.</p>
-    <p>I work with AI-assisted tools throughout: generation and editing in ComfyUI,
-      3D in Blender and editing in FilmCraft and EffectCraft, each driven from Claude Code
-      through its MCP server so the work is written as much as drawn.</p>
-  </div>
-  <ul class="tools">${toolTiles}</ul>`);
 
 /* ---- 4. the categories ------------------------------------------- */
 add('s-cats', `
-  <p class="eyebrow">The work</p>
-  <h2 class="lead">Six categories, ten projects.</h2>
+  <h2 class="lead">Projects</h2>
   <ul class="cats">${NOTES.map(n => {
     const count = PROJECTS.filter(p => p.bucket === n.id).length;
     return `<li style="--paper:${n.paper}">
@@ -85,7 +89,16 @@ function head(p) {
     <h2>${esc(p.title)}</h2>
     <p class="blurb">${esc(p.blurb)}</p>
     <ul class="chips">${p.tools.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+    ${watch(p)}
   </div>`;
+}
+
+/* A slide cannot play a film, so a project that has one carries a link to it
+   on the live site. The href is the file as GitHub Pages serves it. */
+function watch(p) {
+  if (!p.video) return '';
+  return `<a class="watch" href="${URL_LIVE}site/${p.video.src}">
+    <span class="play"></span>Watch now</a>`;
 }
 
 /* a before / after pair */
@@ -121,6 +134,7 @@ function pairSlide(label, a, b) {
       <h3>${esc(p.title)}</h3>
       <p class="blurb">${esc(p.blurb)}</p>
       <ul class="chips">${p.tools.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+      ${watch(p)}
     </div>`).join('')}</div>`);
 }
 
@@ -139,18 +153,12 @@ add('s-pair', `
     <h3>${esc(p.title)}</h3>
     <p class="blurb">${esc(p.blurb)}</p>
     <ul class="chips">${p.tools.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+    ${watch(p)}
   </div>`).join('')}
   <p class="process wide">${esc(by('sweet-cuts').process)}</p></div>`);
 
-/* ---- last: the live site ----------------------------------------- */
-add('s-end', `
-  <div class="end-text">
-    <p class="eyebrow">See it live</p>
-    <h2 class="big">Thank you.</h2>
-    <p class="url">${URL_LIVE}</p>
-    <p class="meta">Nathania Jocelyn Lie · nathjocelyn06@gmail.com</p>
-  </div>
-  <figure class="qr">${fs.readFileSync(path.join(here, 'qr.svg'), 'utf8').replace(/<\?xml[^>]*\?>/, '')}</figure>`);
+/* ---- last: the thanks alone; the address is on the cover ---------- */
+add('s-end', `<h2 class="big">Thank you.</h2>`);
 
 const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">

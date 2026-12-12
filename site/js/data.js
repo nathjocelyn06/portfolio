@@ -200,7 +200,7 @@ const PROJECTS = [
       { src: 'media/mockup/mk-01.jpg', w: 660, h: 1400, label: 'Home' },
       { src: 'media/mockup/mk-02.jpg', w: 660, h: 1400, label: 'Fridge' },
       { src: 'media/mockup/mk-03.jpg', w: 660, h: 1400, label: 'Recipes' },
-      { src: 'media/mockup/mk-04.jpg', w: 660, h: 1400, label: 'Journal' }
+      { src: 'media/mockup/mk-05.jpg', w: 660, h: 1400, label: 'Progress' }
     ]
   },
   {
