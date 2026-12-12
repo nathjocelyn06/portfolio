@@ -51,11 +51,11 @@ add('s-cover', `
     <p class="lede">Information &amp; Interaction Design<br>Yonsei University, Underwood International College</p>
     <p class="meta">2026 · Seoul</p>
   </div>
-  <div class="cover-card">
+  <a class="cover-card" href="${URL_LIVE}">
     <figure class="qr">${QR}</figure>
-    <p class="url">${URL_LIVE.replace(/^https:\/\//, '')}</p>
-    <p class="meta">Scan to open the live site</p>
-  </div>`);
+    <span class="url">${URL_LIVE.replace(/^https:\/\//, '')}</span>
+    <span class="meta">Scan or click to open the live site</span>
+  </a>`);
 
 /* ---- 2. about, with the tools she works in ----------------------- */
 add('s-about', `
@@ -82,83 +82,78 @@ add('s-cats', `
       <h3>${esc(n.label)}</h3><p>${count} project${count > 1 ? 's' : ''}</p></li>`;
   }).join('')}</ul>`);
 
-/* ---- project slides ---------------------------------------------- */
-function head(p) {
-  return `<div class="p-head">
-    <p class="eyebrow">${esc(p.category)}</p>
-    <h2>${esc(p.title)}</h2>
-    <p class="blurb">${esc(p.blurb)}</p>
-    <ul class="chips">${p.tools.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-    ${watch(p)}
-  </div>`;
-}
+/* ---- project slides ---------------------------------------------
+   One template for all of them: the title alone across the top, the work on
+   the left, and the words on the right so the caption and the tools always
+   sit together next to what they describe. */
 
 /* A slide cannot play a film, so a project that has one carries a link to it
    on the live site. The href is the file as GitHub Pages serves it. */
-function watch(p) {
+function watch(p, small) {
   if (!p.video) return '';
-  return `<a class="watch" href="${URL_LIVE}site/${p.video.src}">
-    <span class="play"></span>Watch now</a>`;
+  return `<a class="watch${small ? ' sm' : ''}" href="${URL_LIVE}site/${p.video.src}">
+    <span class="play"></span>Watch video</a>`;
 }
 
-/* a before / after pair */
-function compareSlide(p) {
-  add('s-compare', `${head(p)}
-    <div class="compare">
-      <figure>${pic(p.compare.before.src)}<figcaption>${esc(p.compare.before.label)}</figcaption></figure>
-      <figure>${pic(p.compare.after.src)}<figcaption>${esc(p.compare.after.label)}</figcaption></figure>
-    </div>
-    <p class="process">${esc(p.process)}</p>`);
-}
-
-/* one outcome, with the strip it was built from under it */
-function workSlide(p) {
-  const strip = (p.frames || p.clips || []).slice(0, 4);
-  add('s-work', `${head(p)}
-    <div class="work">
-      <figure class="main">${shot(p)}</figure>
-      ${strip.length ? `<div class="strip" style="--n:${strip.length}">
-        <p class="strip-title">${esc(p.framesTitle || p.clipsTitle || 'Process')}</p>
-        <div class="cells">${strip.map(c => `<figure>${pic(c.poster || c.src)}</figure>`).join('')}</div>
-      </div>` : ''}
-    </div>
-    <p class="process">${esc(p.process)}</p>`);
-}
-
-/* two small pieces side by side */
-function pairSlide(label, a, b) {
-  add('s-pair', `
-    <p class="eyebrow">${esc(label)}</p>
-    <div class="pair">${[a, b].map(p => `<div>
-      <figure>${shot(p)}</figure>
-      <h3>${esc(p.title)}</h3>
-      <p class="blurb">${esc(p.blurb)}</p>
-      <ul class="chips">${p.tools.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-      ${watch(p)}
-    </div>`).join('')}</div>`);
-}
-
-compareSlide(by('angkringan'));
-compareSlide(by('bazaar'));
-pairSlide('Image Generation', by('good-dough'), by('endless-summer'));
-workSlide(by('tiles-tales'));
-workSlide(by('spaceship'));
-workSlide(by('sky'));
-workSlide(by('dailybite'));
-workSlide(by('namnam'));
-add('s-pair', `
-  <p class="eyebrow">Sticker Design</p>
-  <div class="pair one">${[by('sweet-cuts')].map(p => `<div>
-    <figure>${shot(p)}</figure>
-    <h3>${esc(p.title)}</h3>
+function words(p, opts = {}) {
+  return `<div class="words">
     <p class="blurb">${esc(p.blurb)}</p>
+    <p class="process">${esc(p.process)}</p>
     <ul class="chips">${p.tools.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-    ${watch(p)}
-  </div>`).join('')}
-  <p class="process wide">${esc(by('sweet-cuts').process)}</p></div>`);
+    ${watch(p, opts.smallWatch)}
+  </div>`;
+}
 
-/* ---- last: the thanks alone; the address is on the cover ---------- */
-add('s-end', `<h2 class="big">Thank you.</h2>`);
+/* visual, words — the title sits above both */
+function slide(p, visual, opts = {}) {
+  add('s-split' + (opts.cls ? ' ' + opts.cls : ''), `
+    <header class="p-head">
+      <p class="eyebrow">${esc(p.category)}</p>
+      <h2>${esc(p.title)}</h2>
+    </header>
+    <div class="body">
+      <div class="art">${visual}</div>
+      ${words(p, opts)}
+    </div>`);
+}
+
+/* a single piece */
+const solo = (p, opts) => slide(p, `<figure>${shot(p)}</figure>`, opts);
+
+/* before and after, side by side */
+const compare = p => slide(p, `<div class="two-up">
+  <figure>${pic(p.compare.before.src)}<figcaption>${esc(p.compare.before.label)}</figcaption></figure>
+  <figure>${pic(p.compare.after.src)}<figcaption>${esc(p.compare.after.label)}</figcaption></figure>
+</div>`);
+
+/* the outcome with the strip it was built from */
+function withStrip(p, opts = {}) {
+  const items = (p.frames || p.clips || []).slice(0, 4);
+  const title = p.framesTitle || p.clipsTitle || 'Process';
+  slide(p, `<div class="stack">
+    <figure class="main">${shot(p)}</figure>
+    ${items.length ? `<div class="strip" style="--n:${items.length}">
+      <p class="strip-title">${esc(title)}</p>
+      <div class="cells">${items.map(c => `<figure>${pic(c.poster || c.src)}</figure>`).join('')}</div>
+    </div>` : ''}
+  </div>`, opts);
+}
+
+solo(by('good-dough'));
+compare(by('angkringan'));
+compare(by('bazaar'));
+solo(by('endless-summer'), { smallWatch: true });
+withStrip(by('tiles-tales'));
+withStrip(by('spaceship'));
+withStrip(by('sky'));
+withStrip(by('dailybite'), { cls: 'tall-strip' });   /* the phone screens want room */
+withStrip(by('namnam'));
+solo(by('sweet-cuts'));
+
+/* ---- last: the thanks, and where to reach her -------------------- */
+add('s-end', `
+  <h2 class="big">Thank you.</h2>
+  <p class="mail"><a href="mailto:nathjocelyn06@gmail.com">nathjocelyn06@gmail.com</a></p>`);
 
 const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">

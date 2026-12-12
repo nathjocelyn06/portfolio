@@ -59,7 +59,7 @@ const PROJECTS = [
       'A character study in baked goods: ears of crust, almond eyebrows, a glazed dome of a body, sat on a bakery table.',
     tools: ['ComfyUI'],
     process:
-      'A long series of prompts, each round judged against the brief rather than against the last image — which is what kept the crumb from drifting into fur.',
+      'A long series of prompts, each round judged against the brief rather than against the last image, which is what kept the crumb from drifting into fur.',
     cover: 'media/gen-01.jpg',
     full: { src: 'media/original/gen-01.png', w: 1024, h: 1024 }
   },
@@ -112,7 +112,7 @@ const PROJECTS = [
     tag: 'Short film · 0:15',
     blurb: 'An evening in a Peranakan shophouse, told without a single face.',
     about:
-      'Fifteen seconds in six shots — the street by day, the arrival, the fan, the feast, a winning mahjong tile, and the Tan Hwa in bloom. The story is carried by hands, objects and light.',
+      'Fifteen seconds in six shots, the street by day, the arrival, the fan, the feast, a winning mahjong tile, and the Tan Hwa in bloom. The story is carried by hands, objects and light.',
     tools: ['OpenAI', 'Google Flow', 'Claude', 'FilmCraft'],
     process:
       'Each shot was storyboarded first, then generated as a still and driven into motion one at a time. The storyboard above holds the six plates it was built from.',
@@ -141,9 +141,9 @@ const PROJECTS = [
     blurb: 'A third-person platformer across floating islands, built in Godot.',
     about:
       'A playable 3D platformer: floating islands in a stylised sky, jumped between by a character who collects as she goes. The recording is one run through the course.',
-    tools: ['Godot', 'Godot MCP', 'Claude Code'],
+    tools: ['Godot', 'Claude Code'],
     process:
-      'The world is built almost entirely from primitives and procedural shaders rather than modelled meshes \u2014 the sky, water and island surfaces are each a shader. Godot was driven from Claude Code through its MCP add-on, placing nodes and wiring the collectibles, blocks and finish area as code.',
+      'The world is built almost entirely from primitives and procedural shaders rather than modelled meshes, the sky, water and island surfaces are each a shader. Godot was driven from Claude Code through its MCP add-on, placing nodes and wiring the collectibles, blocks and finish area as code.',
     cover: 'media/sky.jpg',
     video: { src: 'media/original/sky.mp4', poster: 'media/sky.jpg', w: 1280, h: 720 },
     framesTitle: 'Environment',
@@ -164,9 +164,9 @@ const PROJECTS = [
     blurb: 'A ship modelled, lit and flown entirely in Blender.',
     about:
       'A ten-second 3D piece: one spaceship, built and lit from scratch, then put through a camera move that shows the silhouette before the detail.',
-    tools: ['Blender', 'Blender MCP', 'Claude Code', 'FilmCraft'],
+    tools: ['Blender', 'Claude Code', 'FilmCraft'],
     process:
-      'Blender was driven from Claude Code through its MCP server — modelling, materials and camera as code rather than clicks — then the render was graded and cut in FilmCraft.',
+      'Blender was driven from Claude Code through its MCP server, modelling, materials and camera as code rather than clicks, then the render was graded and cut in FilmCraft.',
     cover: 'media/spaceship.jpg',
     video: { src: 'media/original/spaceship.mp4', poster: 'media/spaceship.jpg', w: 1280, h: 720 },
     framesTitle: 'Renders',
@@ -189,7 +189,7 @@ const PROJECTS = [
     blurb: 'A food-journal app, introduced in fifteen seconds.',
     about:
       'A motion piece for DailyBite, an app that tracks what is in the fridge, what gets cooked and what it costs. The film moves through the product one screen at a time.',
-    tools: ['EffectCraft', 'EffectCraft MCP', 'Claude Code', 'Blender'],
+    tools: ['EffectCraft', 'Claude Code', 'Blender'],
     process:
       'The screens were designed first, then composited and animated in EffectCraft, driven from Claude Code over its MCP server so every keyframe is written rather than dragged.',
     cover: 'media/dailybite.jpg',
@@ -215,7 +215,7 @@ const PROJECTS = [
       'A dog out surfing with an octopus and a seahorse, built as a loop: the last frame meets the first, so it can run forever without a visible seam.',
     tools: ['ComfyUI', 'Claude Code', 'OpenCV'],
     process:
-      'The octopus and the seahorse were salvaged from two unusably blurry generations as transparent cut-outs, composited into one scene, then animated — so the frame is assembled rather than generated.',
+      'The octopus and the seahorse were salvaged from two unusably blurry generations as transparent cut-outs, composited into one scene, then animated, so the frame is assembled rather than generated.',
     cover: 'media/surfdog.jpg',
     video: { src: 'media/surfdog.mp4', poster: 'media/surfdog.jpg', w: 1024, h: 1024 }
   },
@@ -248,8 +248,8 @@ const PROJECTS = [
     tag: 'Commercial video · 0:25',
     blurb: 'Twenty-five seconds, no voiceover, one cookie.',
     about:
-      'A commercial that runs in kitchen order — sift, mix, shape, bake, snap — so it plays without a word, and lands on the logo card only once the craving has arrived.',
-    tools: ['ComfyUI', 'FilmCraft', 'FilmCraft MCP'],
+      'A commercial that runs in kitchen order, sift, mix, shape, bake, snap, so it plays without a word, and lands on the logo card only once the craving has arrived.',
+    tools: ['ComfyUI', 'FilmCraft'],
     process:
       'Four shots generated from a single cookie still, then cut in FilmCraft from Claude Code over its MCP server. Hard cuts on the action, macro framing throughout.',
     cover: 'media/cookie-commercial.jpg',
