@@ -23,6 +23,9 @@ img{display:block;max-width:100%}
   padding:84px 96px;margin:0 auto 24px;
   font-family:var(--body);font-weight:300;color:var(--ink);font-size:19px;line-height:1.6;
   display:flex;flex-direction:column;
+  /* Chrome drops every background when it prints unless the page asks for
+     them by name, which is why the PDF came out white */
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
   /* the kit's own mesh, the same one the site stands on */
   background:
     radial-gradient(52% 52% at 44% 48%,rgba(255,255,255,.95),transparent 70%),
@@ -148,9 +151,8 @@ figcaption{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:va
 .cells figure{margin:0;min-height:0;display:flex}
 .cells img{width:auto;max-width:100%;max-height:100%;object-fit:contain;margin:auto;border-radius:9px}
 
-/* the DailyBite screens are tall, so they get most of the panel */
-.tall-strip .stack .main{flex:.72}
-.tall-strip .strip{flex:1.95}
+/* the DailyBite screens are tall, but the slide reads better with the film
+   leading, so it keeps the same balance as every other project */
 
 /* ---------- last ---------- */
 .s-end{align-items:center;justify-content:center;text-align:center}
@@ -159,7 +161,8 @@ figcaption{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:va
 
 @page{size:1600px 900px;margin:0}
 @media print{
-  html,body{background:#fff}
+  html,body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .slide{margin:0;break-after:page;page-break-after:always}
   .slide:last-child{break-after:auto;page-break-after:auto}
 }

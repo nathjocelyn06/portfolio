@@ -146,7 +146,7 @@ solo(by('endless-summer'), { smallWatch: true });
 withStrip(by('tiles-tales'));
 withStrip(by('spaceship'));
 withStrip(by('sky'));
-withStrip(by('dailybite'), { cls: 'tall-strip' });   /* the phone screens want room */
+withStrip(by('dailybite'));
 withStrip(by('namnam'));
 solo(by('sweet-cuts'));
 
