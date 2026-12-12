@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gradient Interface slides</title>
+<style>
+  @font-face { font-family: "Manrope";
+    src: url("../../fonts/manrope/Manrope-VariableFont_wght.ttf") format("truetype-variations");
+    font-weight: 200 800; font-style: normal; font-display: block; }
+  @font-face { font-family: "Alte Haas Grotesk";
+    src: url("../../fonts/alte-haas/AlteHaasGroteskRegular.ttf") format("truetype");
+    font-weight: 400; font-style: normal; font-display: block; }
+  @font-face { font-family: "Alte Haas Grotesk";
+    src: url("../../fonts/alte-haas/AlteHaasGroteskBold.ttf") format("truetype");
+    font-weight: 700; font-style: normal; font-display: block; }
+</style>
+<style>
+  :root { --bg: #FFFFFF; --fg: #1E151C;
+          --accent: #441910; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: linear-gradient(160deg, #E098AC 0%, #441910 100%); color: var(--fg);
+         font-family: "Manrope", system-ui, sans-serif;
+         font-weight: 400;
+         -webkit-font-smoothing: antialiased; }
+  .sheet { width: 1920px; min-height: 1080px; margin: 0 auto; padding: 96px;
+           background: radial-gradient(circle at 44% 48%, color-mix(in srgb, #FFFFFF 95%, transparent) 0%, transparent 52%), radial-gradient(circle at 8% 4%, color-mix(in srgb, #E098AC 85%, transparent) 0%, transparent 56%), radial-gradient(circle at 94% 8%, color-mix(in srgb, #C98FA6 70%, transparent) 0%, transparent 46%), radial-gradient(circle at 98% 95%, color-mix(in srgb, #441910 35%, transparent) 0%, transparent 54%), radial-gradient(circle at 2% 97%, color-mix(in srgb, #E098AC 80%, transparent) 0%, transparent 52%), #FFFFFF; display: flex; flex-direction: column;
+           print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .sheet + .sheet { margin-top: 24px; page-break-before: always; }
+  h1, h2 { margin: 0; font-family: "Alte Haas Grotesk", system-ui, sans-serif;
+           font-weight: 700;
+           /* A flex item will not shrink under its own content, so display type
+              runs off the sheet instead of wrapping. These let it wrap. */
+           min-width: 0; overflow-wrap: break-word; }
+  .label { font-size: 10px;
+           letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.7; margin: 0; }
+  .accent { color: var(--accent); }
+  .spacer { flex: 1 1 auto; }
+
+  .deck { margin: 0; }
+  h2 { font-size: 68px; line-height: 1.04; margin: 26px 0 30px;
+       max-width: 22ch; }
+  ul { margin: 0; padding: 0; list-style: none; max-width: 40ch; }
+  li { font-size: 24px; line-height: 1.4; margin: 0 0 16px;
+       padding-left: 26px; position: relative; }
+  li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 12px; height: 2px;
+               background: var(--accent);
+               print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .note { font-size: 12px; opacity: 0.6; margin: 0;
+          padding-top: 14px;
+          border-top: 1px solid color-mix(in srgb, var(--fg) 18%, transparent); }
+  @page { size: 12.8000in 7.2000in; margin: 0.0000in; }
+  @media print { .sheet { zoom: 0.640000; } }
+  /* One painter per page. On screen the sheet carries the mesh; in print the
+     body does, and the sheet stops painting, because the two boxes are not the
+     same size and where they met there was a seam. */
+  @media print { body { background: var(--bg); }
+    /* Every sheet is a page of its own, stretched to the paper so its mesh
+       reaches all four edges and has none of its own to show as a seam. Two
+       pixels short, so rounding in the zoom cannot open a blank page after it.
+       page-break-before on .sheet + .sheet is the only break there is: add a
+       second one and a deck of three sheets prints as five pages. */
+    .sheet { width: 100%; height: 1078px; min-height: 0;
+             break-inside: avoid; }
+    /* The gap between sheets on screen. It has to be cleared by a selector at
+       least as specific as the one that set it, or a full-height sheet plus
+       24px spills onto a page of its own and a deck of three prints as five. */
+    .sheet + .sheet { margin-top: 0; } }
+  h1 { letter-spacing: -0.035em; line-height: 0.92; }
+  .label, .feeling, .tag { display: inline-block; margin: 0 0 14px;
+       padding: 5px 13px 6px; border-radius: 999px; opacity: 1;
+       font-size: 10px;
+       letter-spacing: 0.14em; text-transform: uppercase;
+       background: color-mix(in srgb, var(--accent) 9%, transparent);
+       border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+       print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .sub { display: inline-block; padding: 5px 13px 6px; border-radius: 999px; opacity: 1;
+       background: color-mix(in srgb, var(--accent) 9%, transparent);
+       border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+       print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .wrap, .board, .page, .sheet { position: relative; overflow: hidden; }
+  .wrap, .board, .page, .sheet { isolation: auto; }
+  .wrap::before, .board::before, .page::before, .sheet::before {
+       content: "Aa"; position: absolute; z-index: -1;
+       right: -0.06em; top: 0.02em; pointer-events: none;
+       font-family: "Alte Haas Grotesk", system-ui, sans-serif;
+       font-weight: 700;
+       font-size: 460px; line-height: 0.8;
+       color: color-mix(in srgb, var(--accent) 13%, transparent);
+       print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+</style>
+</head>
+<body>
+  <section class="sheet">
+    <p class="label deck">Design Kit 2026 &middot; 1 of 3</p>
+    <h2>The kit holds the decisions</h2>
+    <ul>
+        <li>Every colour and size lives in one style file</li>
+        <li>Steps read that file, never their own values</li>
+        <li>Changing the file changes every output</li>
+    </ul>
+    <div class="spacer"></div>
+    <p class="note">The style file is the argument of the whole project.</p>
+  </section>
+  <section class="sheet">
+    <p class="label deck">Design Kit 2026 &middot; 2 of 3</p>
+    <h2>Two styles, one tool</h2>
+    <ul>
+        <li>Pressed Paper prints; Gradient Interface is for screens</li>
+        <li>Same palette and faces, different scale and limits</li>
+        <li>You pick one in words, not in code</li>
+    </ul>
+    <div class="spacer"></div>
+    <p class="note">Adding a style is adding a file, not a branch.</p>
+  </section>
+  <section class="sheet">
+    <p class="label deck">Design Kit 2026 &middot; 3 of 3</p>
+    <h2>Rules say no</h2>
+    <ul>
+        <li>Eight rules, each with its limit in the style file</li>
+        <li>The build stops and names the rule it broke</li>
+        <li>Widening a limit is a decision you have to write down</li>
+    </ul>
+    <div class="spacer"></div>
+    <p class="note">A rule nobody enforces is a rule nobody follows.</p>
+  </section>
+</body>
+</html>

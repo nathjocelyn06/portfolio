@@ -1,0 +1,32 @@
+{
+  "deck": "Design Kit 2026",
+  "slides": [
+    {
+      "title": "The kit holds the decisions",
+      "bullets": [
+        "Every colour and size lives in one style file",
+        "Steps read that file, never their own values",
+        "Changing the file changes every output"
+      ],
+      "note": "The style file is the argument of the whole project."
+    },
+    {
+      "title": "Two styles, one tool",
+      "bullets": [
+        "Pressed Paper prints; Gradient Interface is for screens",
+        "Same palette and faces, different scale and limits",
+        "You pick one in words, not in code"
+      ],
+      "note": "Adding a style is adding a file, not a branch."
+    },
+    {
+      "title": "Rules say no",
+      "bullets": [
+        "Eight rules, each with its limit in the style file",
+        "The build stops and names the rule it broke",
+        "Widening a limit is a decision you have to write down"
+      ],
+      "note": "A rule nobody enforces is a rule nobody follows."
+    }
+  ]
+}

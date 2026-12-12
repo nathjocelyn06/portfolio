@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gradient Interface style</title>
+<style>
+  @font-face { font-family: "Manrope";
+    src: url("../../fonts/manrope/Manrope-VariableFont_wght.ttf") format("truetype-variations");
+    font-weight: 200 800; font-style: normal; font-display: block; }
+  @font-face { font-family: "Alte Haas Grotesk";
+    src: url("../../fonts/alte-haas/AlteHaasGroteskRegular.ttf") format("truetype");
+    font-weight: 400; font-style: normal; font-display: block; }
+  @font-face { font-family: "Alte Haas Grotesk";
+    src: url("../../fonts/alte-haas/AlteHaasGroteskBold.ttf") format("truetype");
+    font-weight: 700; font-style: normal; font-display: block; }
+</style>
+<style>
+  :root { --bg: #FFFFFF; --fg: #1E151C;
+          --accent: #441910; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: linear-gradient(160deg, #E098AC 0%, #441910 100%); }
+  .page { width: 1100px; margin: 0 auto;
+          padding: 64px;
+          background: var(--bg); color: var(--fg);
+          font-family: "Manrope", system-ui, sans-serif;
+          font-weight: 400; font-size: 15px; line-height: 1.6; }
+  h1 { font-family: "Alte Haas Grotesk", system-ui, sans-serif;
+       font-weight: 700; font-size: 48px; margin: 0 0 4px;
+       letter-spacing: -0.02em; }
+  h2 { font-family: "Alte Haas Grotesk", system-ui, sans-serif;
+       font-weight: 700; font-size: 13px;
+       letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.5;
+       margin: 48px 0 16px; }
+  .sub { opacity: 0.7; margin: 0 0 8px; }
+  .roles { display: flex; gap: 16px; flex-wrap: wrap; }
+  .role { flex: 1 1 180px; border: 1px solid color-mix(in srgb, var(--fg) 15%, transparent);
+          border-radius: 8px; padding: 14px; }
+  .role .chip { height: 64px; border-radius: 5px; margin-bottom: 10px;
+                border: 1px solid color-mix(in srgb, var(--fg) 15%, transparent); }
+  .mono { font-family: ui-monospace, monospace; font-size: 12px; opacity: 0.75; }
+  .specimen { border-top: 1px solid color-mix(in srgb, var(--fg) 15%, transparent);
+              padding: 18px 0; }
+  .specimen .big { font-size: 34px; margin: 0 0 6px; }
+  .heading-face { font-family: "Alte Haas Grotesk", system-ui, sans-serif;
+                  font-weight: 700; }
+  .body-face { font-family: "Manrope", system-ui, sans-serif;
+               font-weight: 400; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  td, th { text-align: left; padding: 8px 10px;
+           border-bottom: 1px solid color-mix(in srgb, var(--fg) 12%, transparent); }
+  th { font-weight: 600; opacity: 0.6; font-size: 12px; letter-spacing: 0.1em;
+       text-transform: uppercase; }
+  .judgment { border-left: 2px solid var(--accent); padding: 2px 0 2px 16px; margin: 0 0 20px; }
+  .judgment h3 { margin: 0 0 4px; font-size: 16px; }
+  .judgment p { margin: 0; opacity: 0.8; }
+  .judgment .measured { font-size: 12px; opacity: 0.55; margin-top: 6px; }
+  .statement { margin: 0; max-width: 72ch; font-size: 16px; }
+  .purpose { margin: 8px 0 0; font-size: 13px; opacity: 0.65; max-width: 72ch; }
+  @page { size: 7.3333in 9.3333in; margin: 0.0000in; }
+  @media print { .sheet { zoom: 0.640000; } }
+  @media print { body { background: radial-gradient(circle at 44% 48%, color-mix(in srgb, #FFFFFF 95%, transparent) 0%, transparent 52%), radial-gradient(circle at 8% 4%, color-mix(in srgb, #E098AC 85%, transparent) 0%, transparent 56%), radial-gradient(circle at 94% 8%, color-mix(in srgb, #C98FA6 70%, transparent) 0%, transparent 46%), radial-gradient(circle at 98% 95%, color-mix(in srgb, #441910 35%, transparent) 0%, transparent 54%), radial-gradient(circle at 2% 97%, color-mix(in srgb, #E098AC 80%, transparent) 0%, transparent 52%), #FFFFFF; } .page { width: 100%; }
+    .role, .judgment, .statement, tr { break-inside: avoid; }
+    h1, h2 { break-after: avoid; } }
+  h1 { letter-spacing: -0.035em; line-height: 0.92; }
+  .label, .feeling, .tag { display: inline-block; margin: 0 0 14px;
+       padding: 5px 13px 6px; border-radius: 999px; opacity: 1;
+       font-size: 10px;
+       letter-spacing: 0.14em; text-transform: uppercase;
+       background: color-mix(in srgb, var(--accent) 9%, transparent);
+       border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+       print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .sub { display: inline-block; padding: 5px 13px 6px; border-radius: 999px; opacity: 1;
+       background: color-mix(in srgb, var(--accent) 9%, transparent);
+       border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+       print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .wrap, .board, .page, .sheet { position: relative; overflow: hidden; }
+  .wrap, .board, .page, .sheet { isolation: auto; }
+  .wrap::before, .board::before, .page::before, .sheet::before {
+       content: "Aa"; position: absolute; z-index: -1;
+       right: -0.06em; top: 0.02em; pointer-events: none;
+       font-family: "Alte Haas Grotesk", system-ui, sans-serif;
+       font-weight: 700;
+       font-size: 460px; line-height: 0.8;
+       color: color-mix(in srgb, var(--accent) 13%, transparent);
+       print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+</style>
+</head>
+<body>
+  <div class="page">
+    <h1>Gradient Interface</h1>
+    <p class="sub">The values every output reads from <span class="mono">styles/gradient-ui.json</span>.</p>
+
+    <h2>The style</h2>
+    <p class="statement">Bright, flat and screen-first, with the palette doing the loud work. The reference is a type poster: one headline set enormous and tight, tiny tracked labels in pills around it, and a gradient running underneath the whole page. The kit keeps that — headings sit in a Peony-to-Lacquer band, labels shrink to 10px in chips, and one letterform is blown up behind the sheet as texture rather than as information. Same four colours and the same two faces as the printed style; everything else is scale. Where Pressed Paper asks to be held, this one asks to be seen from across a room.</p>
+
+    <h2>Colour roles</h2>
+    <div class="roles">
+      <div class="role">
+        <div class="chip" style="background:#FFFFFF"></div>
+        <div>background</div>
+        <div class="mono">#FFFFFF</div>
+      </div>
+      <div class="role">
+        <div class="chip" style="background:#1E151C"></div>
+        <div>text</div>
+        <div class="mono">#1E151C &middot; 17.81:1</div>
+      </div>
+      <div class="role">
+        <div class="chip" style="background:#441910"></div>
+        <div>accent</div>
+        <div class="mono">#441910 &middot; 15.08:1</div>
+      </div>
+    </div>
+
+    <h2>Palette</h2>
+    <div class="roles">
+      <div class="role">
+        <div class="chip" style="background:#E098AC"></div>
+        <div>Peony</div>
+        <div class="mono">#E098AC</div>
+      </div>
+      <div class="role">
+        <div class="chip" style="background:#441910"></div>
+        <div>Lacquer</div>
+        <div class="mono">#441910</div>
+      </div>
+      <div class="role">
+        <div class="chip" style="background:#1E151C"></div>
+        <div>Ink</div>
+        <div class="mono">#1E151C</div>
+      </div>
+      <div class="role">
+        <div class="chip" style="background:#F1D3DF"></div>
+        <div>Shell</div>
+        <div class="mono">#F1D3DF</div>
+      </div>
+    </div>
+
+    <h2>Type</h2>
+    <div class="specimen">
+      <p class="big heading-face">Alte Haas Grotesk</p>
+      <p class="heading-face">Heading face &middot; weight 700 &middot; ABCDEFGHIJKLM abcdefghijklm 0123456789</p>
+      <p class="purpose">Display only, and set enormous. Alte Haas Grotesk at 700 is a soft-cornered grotesque, so the headline reads as one solid block without feeling mechanical.</p>
+    </div>
+    <div class="specimen">
+      <p class="big body-face">Manrope</p>
+      <p class="body-face">Body face &middot; weight 400 &middot; ABCDEFGHIJKLM abcdefghijklm 0123456789</p>
+      <p class="purpose">Running text and every tiny uppercase label. The same family as the headings at 400, so the page has one voice at two volumes.</p>
+    </div>
+    <p class="mono">Manrope sets the body, Alte Haas Grotesk the headings. Both are served from fonts/ by @font-face, so the kit does not depend on what is installed.</p>
+
+    <h2>Limits</h2>
+    <table>
+      <tr><th>Rule</th><th>Limit</th></tr>
+      <tr><td>R1 minimum image size</td><td>1200 px</td></tr>
+      <tr><td>R2 maximum palette colours</td><td>5</td></tr>
+      <tr><td>R3 minimum contrast ratio</td><td>4.5:1</td></tr>
+      <tr><td>R4 maximum mood board images</td><td>6</td></tr>
+      <tr><td>R5 adjusted image required</td><td>yes</td></tr>
+    </table>
+
+    <h2>Judged by eye</h2>
+    <div class="judgment">
+      <h3>Kept the 4:5 crop</h3>
+      <p>4:5 suits a portfolio grid, but the film still is a 16:9 frame, so the crop throws away 55% of its width: 1672px down to 753px. Judged by eye that the tighter frame reads better than mixing ratios.</p>
+      <p class="measured">Measured: no</p>
+    </div>
+    <div class="judgment">
+      <h3>Darkest colour as background, lightest as text</h3>
+      <p>#1E151C and #F1D3DF are the two ends of the palette, which left #E098AC free as the accent. The contrast was then checked: 12.82:1 for text, 7.85:1 for accent, both over the 4.5:1 minimum.</p>
+      <p class="measured">Measured: ratios yes, the role each colour plays no</p>
+    </div>
+    <div class="judgment">
+      <h3>Mood words: soft, layered, nostalgic, handmade</h3>
+      <p>Read off the two reference images rather than derived from anything. Both stage a portfolio as a physical paper object; one is warm and analog, the other bold and graphic.</p>
+      <p class="measured">Measured: no</p>
+    </div>
+  </div>
+</body>
+</html>

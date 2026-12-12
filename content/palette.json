@@ -1,0 +1,22 @@
+[
+  {
+    "hex": "#E098AC",
+    "name": "Peony",
+    "role": "Feature fill. Blocks, chips and shapes only — 2.27:1 on white, so never text."
+  },
+  {
+    "hex": "#441910",
+    "name": "Lacquer",
+    "role": "Accent. Rules, underlines and small emphasis. 15.08:1 on white."
+  },
+  {
+    "hex": "#1E151C",
+    "name": "Ink",
+    "role": "Text, and the background when a page goes dark. 17.81:1 on white."
+  },
+  {
+    "hex": "#F1D3DF",
+    "name": "Shell",
+    "role": "Tint. Washes, card backs and hover states — 1.39:1 on white, so never text."
+  }
+]

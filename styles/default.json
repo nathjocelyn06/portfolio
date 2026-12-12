@@ -1,0 +1,162 @@
+{
+  "name": "Pressed Paper",
+  "aliases": [
+    "pressed",
+    "paper",
+    "pressed paper",
+    "warm",
+    "quiet",
+    "print",
+    "printed",
+    "editorial",
+    "soft",
+    "calm"
+  ],
+  "aliases_note": "Words that mean this style when you ask for it in a sentence. Matched by src/styles.js against these, the file name and the name above.",
+  "surround_color": "#0D0A0D",
+  "surround_color_note": "The area around the sheet on screen, so the page reads as paper on a dark table. Print ignores it.",
+  "background_color": "#FFFFFF",
+  "text_color": "#1E151C",
+  "accent_color": "#441910",
+  "palette_colors": 4,
+  "palette_colors_note": "How many colours the palette step takes from content/palette.json, in order.",
+  "limits": {
+    "min_image_pixels": 800,
+    "max_palette_colors": 6,
+    "min_contrast_ratio": 4.5,
+    "max_moodboard_images": 9,
+    "require_adjusted_image": true,
+    "max_poster_headline_words": 8,
+    "max_poster_body_words": 45,
+    "max_slide_bullets": 5,
+    "max_slide_bullet_words": 16,
+    "require_crop_ratio": true,
+    "crop_ratio_tolerance": 0.02,
+    "max_cover_title_words": 5,
+    "max_cover_subtitle_words": 14,
+    "max_poster_paragraph_words": 130
+  },
+  "limits_note": "Checked by every step and by `npm test`. min_image_pixels is the longest side; min_contrast_ratio is WCAG AA for body text. R6 and R8 count words: the poster headline, standfirst and paragraph, and the bullets on each slide. R9 is my own rule: every adjusted image must be at adjust.aspectRatio, within crop_ratio_tolerance. Set require_crop_ratio to false and the kit stops checking. R10 counts the cover title and subtitle.",
+  "heading_font": "Alte Haas Grotesk",
+  "heading_font_weight": 700,
+  "heading_font_purpose": "Titles and section labels only. A warm, slightly irregular grotesque that carries the personality, so it is never used for running text.",
+  "body_font": "Manrope",
+  "body_font_weight": 400,
+  "body_font_purpose": "Captions, descriptions and every small label. Even and quiet, so it stays readable at 11px on a contact sheet.",
+  "font_source": "files",
+  "font_note": "Alte Haas Grotesk sets the headings, Manrope the body. Both are served from fonts/ by @font-face, so the kit does not depend on what is installed on the machine that opens or prints a page.",
+  "moodboard_width_pixels": 1600,
+  "moodboard_height_pixels": 2200,
+  "moodboard_width_pixels_note": "This page is a screen board, not a slide. The slide_* sizes are for the Styles library and are not used here.",
+  "moodboard_padding_pixels": 64,
+  "moodboard_gap_pixels": 20,
+  "moodboard_image_columns": 3,
+  "moodboard_swatch_size_pixels": 96,
+  "moodboard_title_size_pixels": 56,
+  "moodboard_body_size_pixels": 18,
+  "moodboard_label_size_pixels": 12,
+  "contact_width_pixels": 1600,
+  "contact_columns": 4,
+  "contact_padding_pixels": 48,
+  "contact_gap_pixels": 16,
+  "contact_caption_size_pixels": 11,
+  "contact_page_height_pixels": 1000,
+  "palette_width_pixels": 1100,
+  "palette_page_height_pixels": 1000,
+  "contact_page_height_pixels_note": "Print page height. The sheet is taller than this, so the PDF runs to several pages of this size.",
+  "styleguide_width_pixels": 1100,
+  "styleguide_padding_pixels": 56,
+  "pdf_margin_pixels": 0,
+  "pdf_margin_pixels_note": "Paper margin on every printed page. The sheet keeps its designed size; the paper grows by twice this on each axis.",
+  "pdf_dpi": 150,
+  "pdf_dpi_note": "Page pixel sizes are divided by this to get the @page size in inches when printing.",
+  "adjust": {
+    "aspectRatio": "4:5",
+    "longestSide": 2048,
+    "jpegQuality": 88
+  },
+  "poster": {
+    "width_pixels": 1240,
+    "height_pixels": 1754,
+    "padding_pixels": 96,
+    "headline_size_pixels": 104,
+    "kicker_size_pixels": 13,
+    "standfirst_size_pixels": 18,
+    "paragraph_size_pixels": 16,
+    "lead_air": 0.85
+  },
+  "slide": {
+    "width_pixels": 1920,
+    "height_pixels": 1080,
+    "padding_pixels": 100,
+    "title_size_pixels": 54,
+    "bullet_size_pixels": 26,
+    "note_size_pixels": 13
+  },
+  "poster_note": "Sheet for the poster step. A4 at 150dpi: 1240x1754px, which prints at 210x297mm. The headline is the page; the kicker and standfirst stay small enough that nothing competes with it.",
+  "slide_note": "Sheet for the slide step. 1920x1080 per slide, one idea each, which is what max_slide_bullets enforces.",
+  "cover": {
+    "width_pixels": 1240,
+    "height_pixels": 1754,
+    "padding_pixels": 96,
+    "title_size_pixels": 120,
+    "subtitle_size_pixels": 20,
+    "element_width_pixels": 520,
+    "element_top_pixels": 340
+  },
+  "cover_note": "Sheet for the portfolio cover. Same A3 page as the poster, but the type sits at the foot and one element floats over it; element_* place and size that element, and a negative element_right_pixels lets it bleed off the edge.",
+  "pdf_note": "Design pixels print at pdf_dpi, so the poster sheet of 1240x1754 lands on a true A4 page. A margin is added as paper around the sheet; these styles keep their margin inside the sheet instead.",
+  "sheet_mesh": [
+    {
+      "color": "#FFFFFF",
+      "at": "44% 48%",
+      "radius": "52%",
+      "opacity": 0.95
+    },
+    {
+      "color": "#E098AC",
+      "at": "8% 4%",
+      "radius": "56%",
+      "opacity": 0.85
+    },
+    {
+      "color": "#C98FA6",
+      "at": "94% 8%",
+      "radius": "46%",
+      "opacity": 0.7
+    },
+    {
+      "color": "#441910",
+      "at": "98% 95%",
+      "radius": "54%",
+      "opacity": 0.35
+    },
+    {
+      "color": "#E098AC",
+      "at": "2% 97%",
+      "radius": "52%",
+      "opacity": 0.8
+    }
+  ],
+  "sheet_note": "The paper is a mesh of round washes over background_color. The first wash is painted on top, so the light in the middle is listed first and the colour sits under it at the edges. R3 flattens each wash over the paper and holds the result to min_contrast_ratio, so a wash can only go as deep as the text can take.",
+  "font_files": [
+    {
+      "family": "Manrope",
+      "file": "fonts/manrope/Manrope-VariableFont_wght.ttf",
+      "format": "truetype-variations",
+      "weight": "200 800"
+    },
+    {
+      "family": "Alte Haas Grotesk",
+      "file": "fonts/alte-haas/AlteHaasGroteskRegular.ttf",
+      "format": "truetype",
+      "weight": "400"
+    },
+    {
+      "family": "Alte Haas Grotesk",
+      "file": "fonts/alte-haas/AlteHaasGroteskBold.ttf",
+      "format": "truetype",
+      "weight": "700"
+    }
+  ]
+}

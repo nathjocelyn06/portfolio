@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Design Kit 2026</title>
+<style>
+  @font-face { font-family: "Manrope";
+    src: url("../../fonts/manrope/Manrope-VariableFont_wght.ttf") format("truetype-variations");
+    font-weight: 200 800; font-style: normal; font-display: block; }
+  @font-face { font-family: "Alte Haas Grotesk";
+    src: url("../../fonts/alte-haas/AlteHaasGroteskRegular.ttf") format("truetype");
+    font-weight: 400; font-style: normal; font-display: block; }
+  @font-face { font-family: "Alte Haas Grotesk";
+    src: url("../../fonts/alte-haas/AlteHaasGroteskBold.ttf") format("truetype");
+    font-weight: 700; font-style: normal; font-display: block; }
+</style>
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --fg: #1E151C;
+    --pad: 64px;
+    --gap: 20px;
+    --cols: 3;
+    --chip: 96px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0D0A0D; }
+  .board {
+    width: 1600px;
+    min-height: 2200px;
+    margin: 0 auto; padding: var(--pad);
+    background: var(--bg); color: var(--fg);
+    font-family: "Manrope", system-ui, sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    display: flex; flex-direction: column; gap: calc(var(--gap) * 2);
+  }
+  h1 {
+    margin: 0;
+    font-family: "Alte Haas Grotesk", system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 56px;
+    line-height: 1.05; letter-spacing: -0.02em;
+  }
+  .feeling { margin: 10px 0 0; opacity: 0.75; letter-spacing: 0.08em; text-transform: lowercase; }
+  .label {
+    font-size: 12px;
+    letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.5;
+    margin: 0 0 calc(var(--gap) / 2);
+  }
+  .grid { display: grid; gap: var(--gap); grid-template-columns: repeat(var(--cols), 1fr); }
+  .refs { display: grid; gap: var(--gap); grid-template-columns: repeat(2, 1fr); }
+  .tile { margin: 0; overflow: hidden; border-radius: 8px;
+          border: 1px solid color-mix(in srgb, var(--fg) 15%, transparent); }
+  .tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .grid .tile { aspect-ratio: 4 / 5; }
+  .refs .tile { aspect-ratio: 16 / 10; }
+  .palette { display: flex; gap: var(--gap); flex-wrap: wrap; }
+  .swatch { display: flex; flex-direction: column; gap: 8px; }
+  .chip { width: var(--chip); height: var(--chip); border-radius: 6px;
+          border: 1px solid color-mix(in srgb, var(--fg) 15%, transparent); }
+  .swatch span { font-size: 12px;
+                 font-family: ui-monospace, monospace; opacity: 0.7; }
+  @page { size: 10.6667in 14.6667in; margin: 0.0000in; }
+  @media print { .sheet { zoom: 0.640000; } }
+  @media print {
+    body { background: var(--bg); }
+    .board { width: 100%; min-height: 100vh; }
+    .tile, .swatch { break-inside: avoid; }
+    .label, h1 { break-after: avoid; }
+  }
+  /* chrome: this style sets none */
+</style>
+</head>
+<body>
+  <div class="board">
+    <header>
+      <h1>Design Kit 2026</h1>
+      <p class="feeling">precise · warm · rule-bound · two-voiced</p>
+    </header>
+
+    <section>
+      <p class="label">Work</p>
+      <div class="grid">
+      <figure class="tile"><img src="../../content/images/adjusted/Tan%20Hua%20Flower%20Night.jpg" alt="Tan Hua Flower Night.jpg"></figure>
+      <figure class="tile"><img src="../../content/images/adjusted/NICOLINE_BAZAAR_cover_hires.jpg" alt="NICOLINE_BAZAAR_cover_hires.jpg"></figure>
+      <figure class="tile"><img src="../../content/images/adjusted/surf-dog-octopus-seahorse.jpg" alt="surf-dog-octopus-seahorse.jpg"></figure>
+      <figure class="tile"><img src="../../content/images/adjusted/ComfyUI_00001_%20(3)-white-sticker-border.jpg" alt="ComfyUI_00001_ (3)-white-sticker-border.jpg"></figure>
+      <figure class="tile"><img src="../../content/images/adjusted/cookie%20image.jpg" alt="cookie image.jpg"></figure>
+      </div>
+    </section>
+
+    <section>
+      <p class="label">Palette</p>
+      <div class="palette">
+      <div class="swatch">
+        <div class="chip" style="background:#E098AC"></div>
+        <span>#E098AC</span>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#441910"></div>
+        <span>#441910</span>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#1E151C"></div>
+        <span>#1E151C</span>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#F1D3DF"></div>
+        <span>#F1D3DF</span>
+      </div>
+      </div>
+    </section>
+
+    <section>
+      <p class="label">Reference</p>
+      <div class="refs">
+      <figure class="tile"><img src="../../content/images/references/reference-01-planner-scrapbook.png" alt="reference-01-planner-scrapbook.png"></figure>
+      <figure class="tile"><img src="../../content/images/references/reference-02-portfolio-cover.png" alt="reference-02-portfolio-cover.png"></figure>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

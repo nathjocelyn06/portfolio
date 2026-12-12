@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gradient Interface cover</title>
+<style>
+  @font-face { font-family: "Manrope";
+    src: url("../../fonts/manrope/Manrope-VariableFont_wght.ttf") format("truetype-variations");
+    font-weight: 200 800; font-style: normal; font-display: block; }
+  @font-face { font-family: "Alte Haas Grotesk";
+    src: url("../../fonts/alte-haas/AlteHaasGroteskRegular.ttf") format("truetype");
+    font-weight: 400; font-style: normal; font-display: block; }
+  @font-face { font-family: "Alte Haas Grotesk";
+    src: url("../../fonts/alte-haas/AlteHaasGroteskBold.ttf") format("truetype");
+    font-weight: 700; font-style: normal; font-display: block; }
+</style>
+<style>
+  :root { --bg: #FFFFFF; --fg: #1E151C;
+          --accent: #441910; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: linear-gradient(160deg, #E098AC 0%, #441910 100%); color: var(--fg);
+         font-family: "Manrope", system-ui, sans-serif;
+         font-weight: 400;
+         -webkit-font-smoothing: antialiased; }
+  .sheet { width: 1240px; min-height: 1754px; margin: 0 auto; padding: 80px;
+           background: radial-gradient(circle at 44% 48%, color-mix(in srgb, #FFFFFF 95%, transparent) 0%, transparent 52%), radial-gradient(circle at 8% 4%, color-mix(in srgb, #E098AC 85%, transparent) 0%, transparent 56%), radial-gradient(circle at 94% 8%, color-mix(in srgb, #C98FA6 70%, transparent) 0%, transparent 46%), radial-gradient(circle at 98% 95%, color-mix(in srgb, #441910 35%, transparent) 0%, transparent 54%), radial-gradient(circle at 2% 97%, color-mix(in srgb, #E098AC 80%, transparent) 0%, transparent 52%), #FFFFFF; display: flex; flex-direction: column;
+           print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .sheet + .sheet { margin-top: 24px; page-break-before: always; }
+  h1, h2 { margin: 0; font-family: "Alte Haas Grotesk", system-ui, sans-serif;
+           font-weight: 700;
+           /* A flex item will not shrink under its own content, so display type
+              runs off the sheet instead of wrapping. These let it wrap. */
+           min-width: 0; overflow-wrap: break-word; }
+  .label { font-size: 10px;
+           letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.7; margin: 0; }
+  .accent { color: var(--accent); }
+  .spacer { flex: 1 1 auto; }
+
+  .sheet { position: relative; justify-content: flex-end; }
+  h1 { font-size: 168px; line-height: 0.92; margin: 0 0 20px;
+       max-width: 14ch; }
+  .subtitle { font-size: 18px; margin: 0; max-width: 34ch;
+              line-height: 1.4; opacity: 0.85; }
+  .meta { margin-top: 40px; }
+  .top { position: absolute; top: 80px; left: 80px;
+         right: 80px; display: flex; justify-content: space-between; }
+  .element { position: absolute; left: 50%; transform: translateX(-50%);
+             top: 300px;
+             width: 640px; pointer-events: none; }
+  .element img { width: 100%; display: block;
+                 filter: drop-shadow(0 30px 60px color-mix(in srgb, var(--fg) 22%, transparent)); }
+  @page { size: 8.2667in 11.6933in; margin: 0.0000in; }
+  @media print { .sheet { zoom: 0.640000; } }
+  /* One painter per page. On screen the sheet carries the mesh; in print the
+     body does, and the sheet stops painting, because the two boxes are not the
+     same size and where they met there was a seam. */
+  @media print { body { background: var(--bg); }
+    /* Every sheet is a page of its own, stretched to the paper so its mesh
+       reaches all four edges and has none of its own to show as a seam. Two
+       pixels short, so rounding in the zoom cannot open a blank page after it.
+       page-break-before on .sheet + .sheet is the only break there is: add a
+       second one and a deck of three sheets prints as five pages. */
+    .sheet { width: 100%; height: 1752px; min-height: 0;
+             break-inside: avoid; }
+    /* The gap between sheets on screen. It has to be cleared by a selector at
+       least as specific as the one that set it, or a full-height sheet plus
+       24px spills onto a page of its own and a deck of three prints as five. */
+    .sheet + .sheet { margin-top: 0; } }
+  h1 { letter-spacing: -0.035em; line-height: 0.92; }
+  .label, .feeling, .tag { display: inline-block; margin: 0 0 14px;
+       padding: 5px 13px 6px; border-radius: 999px; opacity: 1;
+       font-size: 10px;
+       letter-spacing: 0.14em; text-transform: uppercase;
+       background: color-mix(in srgb, var(--accent) 9%, transparent);
+       border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+       print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .sub { display: inline-block; padding: 5px 13px 6px; border-radius: 999px; opacity: 1;
+       background: color-mix(in srgb, var(--accent) 9%, transparent);
+       border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+       print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .wrap, .board, .page, .sheet { position: relative; overflow: hidden; }
+  .wrap, .board, .page, .sheet { isolation: auto; }
+  .wrap::before, .board::before, .page::before, .sheet::before {
+       content: "Aa"; position: absolute; z-index: -1;
+       right: -0.06em; top: 0.02em; pointer-events: none;
+       font-family: "Alte Haas Grotesk", system-ui, sans-serif;
+       font-weight: 700;
+       font-size: 460px; line-height: 0.8;
+       color: color-mix(in srgb, var(--accent) 13%, transparent);
+       print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+</style>
+</head>
+<body>
+  <section class="sheet">
+    <div class="top">
+      <span class="label">Portfolio</span>
+      <span class="label">2026</span>
+    </div>
+    <div class="element"><img src="../../content/images/elements/glass-folder-cut.png" alt=""></div>
+    <h1>Six pieces, one kit</h1>
+    <p class="subtitle">Adjusted, measured and laid out by one tool.</p>
+    <p class="label meta">Nathania · Yonsei University, Underwood International College</p>
+  </section>
+</body>
+</html>

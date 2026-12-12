@@ -1,0 +1,37 @@
+[
+  {
+    "title": "Tiles, Tales & Traditions",
+    "year": "2026",
+    "image": "Tan Hua Flower Night.png",
+    "video": "",
+    "description": "A 15-second AI-assisted animated short set in a Peranakan shophouse, told through hands, objects and light. Six shots, an original guzheng-style score, cut to the music."
+  },
+  {
+    "title": "Surf Dog Composite",
+    "year": "2026",
+    "image": "surf-dog-octopus-seahorse.png",
+    "video": "",
+    "description": "Two blurry generated illustrations rebuilt into one scene by hand-written OpenCV masking and compositing, then animated as a seamless five-second loop. No generative model drew any part of it."
+  },
+  {
+    "title": "BAZAAR Cover",
+    "year": "2026",
+    "image": "NICOLINE_BAZAAR_cover_hires.png",
+    "video": "",
+    "description": "An editorial cover built in Python over an untouched photograph. A GrabCut subject mask lets the hat sit in front of the masthead, with the type rendered at 3x for crisp edges."
+  },
+  {
+    "title": "Dessert Sticker Sheet",
+    "year": "2026",
+    "image": "ComfyUI_00001_ (3)-white-sticker-border.png",
+    "video": "",
+    "description": "A die-cut sticker sheet made by detecting each dessert's silhouette and drawing a smooth white border around it. Every original pixel is kept; only the border ring is new."
+  },
+  {
+    "title": "Baking Process",
+    "year": "2026",
+    "image": "cookie image.png",
+    "video": "",
+    "description": "A short baking sequence generated from my own still image and prompts, exploring text-to-video and image-to-video side by side."
+  }
+]

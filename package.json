@@ -1,0 +1,19 @@
+{
+  "name": "portfolio-design-kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Portfolio kit. Holds the pieces in content/works.json and adjusts their images for layout.",
+  "scripts": {
+    "styles": "node kit.js styles",
+    "adjust": "node kit.js adjust",
+    "palette": "node kit.js palette",
+    "moodboard": "node kit.js moodboard",
+    "style": "node kit.js style",
+    "contact": "node kit.js contact",
+    "poster": "node kit.js poster",
+    "slides": "node kit.js slides",
+    "pdf": "node kit.js pdf",
+    "test": "node src/test.js"
+  }
+}

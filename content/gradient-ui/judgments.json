@@ -1,0 +1,5 @@
+{
+  "_note": "Laid over content/judgments.json for the Gradient Interface style. Only the keys named here change; the judgments and the before/after pair are read from the file next door, because they are judgments about the work, not about the style.",
+
+  "style_statement": "Bright, flat and screen-first, with the palette doing the loud work. The reference is a type poster: one headline set enormous and tight, tiny tracked labels in pills around it, and a gradient running underneath the whole page. The kit keeps that — headings sit in a Peony-to-Lacquer band, labels shrink to 10px in chips, and one letterform is blown up behind the sheet as texture rather than as information. Same four colours and the same two faces as the printed style; everything else is scale. Where Pressed Paper asks to be held, this one asks to be seen from across a room."
+}

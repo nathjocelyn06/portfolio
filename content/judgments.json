@@ -1,0 +1,21 @@
+{
+  "before_after": "Tan Hua Flower Night.png",
+  "style_statement": "Dark, tactile, layered stationery with one quiet accent. Both reference images stage a portfolio as a physical paper object — cards with visible edges, drop shadows, a paperclip holding things together — and the kit keeps that: everything sits on white paper, images are framed as if laid out by hand, and colour arrives in small deliberate amounts rather than as a wash. The warmth comes from the browns and the two pinks; the discipline comes from one grid, one heading face and one body face, with nothing decorative added on top.",
+  "judgments": [
+    {
+      "call": "Kept the 4:5 crop",
+      "why": "4:5 suits a portfolio grid, but the film still is a 16:9 frame, so the crop throws away 55% of its width: 1672px down to 753px. Judged by eye that the tighter frame reads better than mixing ratios.",
+      "measured": "no"
+    },
+    {
+      "call": "Darkest colour as background, lightest as text",
+      "why": "#1E151C and #F1D3DF are the two ends of the palette, which left #E098AC free as the accent. The contrast was then checked: 12.82:1 for text, 7.85:1 for accent, both over the 4.5:1 minimum.",
+      "measured": "ratios yes, the role each colour plays no"
+    },
+    {
+      "call": "Mood words: soft, layered, nostalgic, handmade",
+      "why": "Read off the two reference images rather than derived from anything. Both stage a portfolio as a physical paper object; one is warm and analog, the other bold and graphic.",
+      "measured": "no"
+    }
+  ]
+}

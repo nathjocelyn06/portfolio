@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PORTFOLIO — Nathania Jocelyn Lie</title>
+<meta name="description" content="An interactive creative archive. 3D animation, video, game design and other work by Nathania Jocelyn Lie, Yonsei University UIC.">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"></span></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="nav-mark" href="#top">N<span>.</span></a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#about">About</a>
+    <a href="#works">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <span class="nav-meta">2026 · Seoul</span>
+</header>
+
+<main id="top">
+
+  <!-- ===== A. HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-mesh" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <p class="eyebrow reveal">Nathania Jocelyn Lie</p>
+
+      <h1 class="hero-title" aria-label="Portfolio">
+        <span class="ht-line">
+          <span class="ht-char">P</span><span class="ht-char">O</span><span class="ht-char">R</span><span class="ht-char">T</span><span class="ht-char">F</span><span class="ht-char">O</span><span class="ht-char">L</span><span class="ht-char">I</span><span class="ht-char">O</span>
+        </span>
+      </h1>
+
+      <p class="hero-intro reveal">A collection of things I&rsquo;ve made, explored and imagined.</p>
+
+      <div class="hero-stage" id="heroStage"><!-- the folder is built here --></div>
+    </div>
+
+    <a class="scroll-cue" href="#about" aria-label="Scroll to about">
+      <span class="scroll-cue-rail"><span class="scroll-cue-dot"></span></span>
+      <span class="scroll-cue-label">Scroll</span>
+    </a>
+  </section>
+
+  <!-- ===== B. ABOUT ===== -->
+  <section class="section about" id="about">
+    <div class="section-head">
+      <p class="section-label reveal">About</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-portrait reveal">
+        <div class="portrait-frame">
+          <img src="media/portrait.jpg" width="1100" height="1650"
+               alt="Nathania Jocelyn Lie" decoding="async">
+        </div>
+        <ul class="about-facts">
+          <li><span>Based</span> Seoul, Korea</li>
+          <li><span>Studying</span> Information &amp; Interaction Design</li>
+          <li><span>School</span> Yonsei University, UIC</li>
+        </ul>
+      </div>
+
+      <div class="about-copy">
+        <h2 class="about-lead reveal">Hello, I’m Nathania Jocelyn.</h2>
+        <p class="reveal">I’m an undergraduate student at Yonsei University majoring in Information and
+          Interaction Design. I work across graphic design, interaction design and visual storytelling — from
+          still work to interactive tools that turn ideas into cohesive visual systems.</p>
+        <p class="reveal">I enjoy exploring creative possibilities, experimenting with different techniques, and
+          bringing ideas to life through design. I’m eager to continue expanding my knowledge, refining my
+          skills, and gaining professional experience in the creative industry.</p>
+        <ul class="about-tags reveal">
+          <li>Graphic design</li><li>Interaction design</li><li>Visual storytelling</li>
+          <li>Digital experiences</li><li>Creative experimentation</li>
+        </ul>
+
+        <div class="about-tools reveal">
+          <p class="tools-label">Tools I work with</p>
+          <ul class="tool-row" id="toolRow"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== C. PROJECTS ===== -->
+  <section class="section works" id="works">
+    <div class="section-head">
+      <h2 class="section-title reveal">Projects</h2>
+    </div>
+    <div class="folder-grid" id="folderGrid"><!-- folders injected --></div>
+    <p class="empty-note" id="emptyNote" hidden>Nothing filed here yet — this drawer is waiting for its first piece.</p>
+  </section>
+
+  <!-- ===== D. CONTACT ===== -->
+  <section class="section contact" id="contact">
+    <div class="contact-inner">
+      <p class="section-label reveal">Contact</p>
+      <h2 class="contact-title reveal">Let&rsquo;s make<br><em>something.</em></h2>
+      <p class="contact-note reveal">Open to collaborations, studio work and the kind of brief that does not have a
+        template yet.</p>
+
+      <ul class="contact-links">
+        <li class="reveal"><a href="mailto:nathjocelyn06@gmail.com"><span class="cl-label">Email</span><span class="cl-value">nathjocelyn06@gmail.com</span></a></li>
+        <li class="reveal"><a href="../out/gradient-ui/Design%20Sample_Cover.pdf" target="_blank" rel="noopener"><span class="cl-label">Design kit</span><span class="cl-value">Built sheets, PDF</span></a></li>
+      </ul>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== PROJECT DETAIL OVERLAY ===== -->
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Project detail">
+  <div class="sheet-scrim" data-close="1"></div>
+  <article class="sheet-panel" id="sheetPanel"><!-- injected --></article>
+  <button class="sheet-close" id="sheetClose" type="button" aria-label="Close project">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  </button>
+  <nav class="sheet-nav" aria-label="Project navigation">
+    <button type="button" id="sheetPrev">&larr; Prev</button>
+    <span id="sheetCount">1 / 5</span>
+    <button type="button" id="sheetNext">Next &rarr;</button>
+  </nav>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

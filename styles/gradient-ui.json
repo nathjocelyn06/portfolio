@@ -1,0 +1,172 @@
+{
+  "name": "Gradient Interface",
+  "aliases": [
+    "gradient",
+    "gradient ui",
+    "interface",
+    "glass",
+    "glassy",
+    "bright",
+    "screen",
+    "poster",
+    "ui",
+    "loud",
+    "big",
+    "display"
+  ],
+  "aliases_note": "Words that mean this style when you ask for it in a sentence. Matched by src/styles.js against these, the file name and the name above.",
+  "surround_color": "#F1F2F6",
+  "surround_color_note": "Only used if the gradient below is removed. The ramp wins when both are set.",
+  "gradient_from": "#E098AC",
+  "gradient_to": "#441910",
+  "gradient_note": "Peony to Lacquer, both straight out of content/palette.json. The reference poster ramps azure to violet; this ramps the same way in the kit's own colours, so the gradient is the borrowed idea and the colours stay yours. It is a surface only, never type colour.",
+  "background_color": "#FFFFFF",
+  "text_color": "#1E151C",
+  "accent_color": "#441910",
+  "accent_color_note": "Lacquer, 15.08:1 on white. The one picked-out word in a headline, and the rules under section labels.",
+  "palette_colors": 4,
+  "palette_colors_note": "How many colours the palette step takes from content/palette.json, in order. The same four as default: this style changes the type and the proportions, not the palette.",
+  "limits": {
+    "min_image_pixels": 1200,
+    "max_palette_colors": 5,
+    "min_contrast_ratio": 4.5,
+    "max_moodboard_images": 6,
+    "require_adjusted_image": true,
+    "max_poster_headline_words": 5,
+    "max_poster_body_words": 28,
+    "max_slide_bullets": 4,
+    "max_slide_bullet_words": 11,
+    "require_crop_ratio": true,
+    "crop_ratio_tolerance": 0.02,
+    "max_cover_title_words": 4,
+    "max_cover_subtitle_words": 10,
+    "max_poster_paragraph_words": 70
+  },
+  "limits_note": "Tighter than default on purpose. This style prints images large, so 1200px is the smallest source that survives it, and six tiles is the most the board holds before the big type has nowhere to sit. Content the default style accepts can fail here; that is the style doing its job. R6 and R8 count words: the poster headline, standfirst and paragraph, and the bullets on each slide. R9 is my own rule: every adjusted image must be at adjust.aspectRatio, within crop_ratio_tolerance. Set require_crop_ratio to false and the kit stops checking. R10 counts the cover title and subtitle.",
+  "heading_font": "Alte Haas Grotesk",
+  "heading_font_weight": 700,
+  "heading_font_purpose": "Display only, and set enormous. Alte Haas Grotesk at 700 is a soft-cornered grotesque, so the headline reads as one solid block without feeling mechanical.",
+  "body_font": "Manrope",
+  "body_font_weight": 400,
+  "body_font_purpose": "Running text and every tiny uppercase label. The same family as the headings at 400, so the page has one voice at two volumes.",
+  "font_source": "files",
+  "font_note": "Manrope sets the body, Alte Haas Grotesk the headings. Both are served from fonts/ by @font-face, so the kit does not depend on what is installed.",
+  "chrome": {
+    "labels": "pill",
+    "title_tracking_em": -0.035,
+    "watermark": "Aa",
+    "watermark_size_pixels": 460
+  },
+  "chrome_note": "The poster furniture, read by chrome() in kit.js: headings painted as a gradient band in white, small labels as tracked uppercase pills, and one huge letterform sitting behind the sheet. default sets no chrome block at all, so it renders exactly as it did in Week 13.",
+  "moodboard_width_pixels": 1600,
+  "moodboard_height_pixels": 2000,
+  "moodboard_padding_pixels": 72,
+  "moodboard_gap_pixels": 24,
+  "moodboard_image_columns": 3,
+  "moodboard_swatch_size_pixels": 120,
+  "moodboard_title_size_pixels": 96,
+  "moodboard_body_size_pixels": 17,
+  "moodboard_label_size_pixels": 10,
+  "moodboard_title_size_pixels_note": "Nearly twice default's 56px. The title is meant to crowd the page, as the poster's headline does.",
+  "contact_width_pixels": 1600,
+  "contact_columns": 4,
+  "contact_padding_pixels": 56,
+  "contact_gap_pixels": 18,
+  "contact_caption_size_pixels": 10,
+  "contact_page_height_pixels": 1000,
+  "palette_width_pixels": 1100,
+  "palette_page_height_pixels": 1000,
+  "styleguide_width_pixels": 1100,
+  "styleguide_padding_pixels": 64,
+  "pdf_margin_pixels": 0,
+  "pdf_dpi": 150,
+  "adjust": {
+    "aspectRatio": "4:5",
+    "longestSide": 2048,
+    "jpegQuality": 90
+  },
+  "poster": {
+    "width_pixels": 1240,
+    "height_pixels": 1754,
+    "padding_pixels": 80,
+    "headline_size_pixels": 150,
+    "kicker_size_pixels": 11,
+    "standfirst_size_pixels": 17,
+    "paragraph_size_pixels": 15,
+    "lead_air": 0.85
+  },
+  "slide": {
+    "width_pixels": 1920,
+    "height_pixels": 1080,
+    "padding_pixels": 96,
+    "title_size_pixels": 68,
+    "bullet_size_pixels": 24,
+    "note_size_pixels": 12
+  },
+  "poster_note": "Sheet for the poster step. A4 at 150dpi: 1240x1754px, which prints at 210x297mm. The headline is the page; the kicker and standfirst stay small enough that nothing competes with it.",
+  "slide_note": "Sheet for the slide step. 1920x1080 per slide, one idea each, which is what max_slide_bullets enforces.",
+  "font_files": [
+    {
+      "family": "Manrope",
+      "file": "fonts/manrope/Manrope-VariableFont_wght.ttf",
+      "format": "truetype-variations",
+      "weight": "200 800"
+    },
+    {
+      "family": "Alte Haas Grotesk",
+      "file": "fonts/alte-haas/AlteHaasGroteskRegular.ttf",
+      "format": "truetype",
+      "weight": "400"
+    },
+    {
+      "family": "Alte Haas Grotesk",
+      "file": "fonts/alte-haas/AlteHaasGroteskBold.ttf",
+      "format": "truetype",
+      "weight": "700"
+    }
+  ],
+  "cover": {
+    "width_pixels": 1240,
+    "height_pixels": 1754,
+    "padding_pixels": 80,
+    "title_size_pixels": 168,
+    "subtitle_size_pixels": 18,
+    "element_width_pixels": 640,
+    "element_top_pixels": 300
+  },
+  "cover_note": "Sheet for the portfolio cover. Same A3 page as the poster, but the type sits at the foot and one element floats over it; element_* place and size that element, and a negative element_right_pixels lets it bleed off the edge.",
+  "pdf_note": "Design pixels print at pdf_dpi, so the poster sheet of 1240x1754 lands on a true A4 page. A margin is added as paper around the sheet; these styles keep their margin inside the sheet instead.",
+  "sheet_note": "The paper is a mesh of round washes over background_color. The first wash is painted on top, so the light in the middle is listed first and the colour sits under it at the edges. R3 flattens each wash over the paper and holds the result to min_contrast_ratio, so a wash can only go as deep as the text can take.",
+  "sheet_mesh": [
+    {
+      "color": "#FFFFFF",
+      "at": "44% 48%",
+      "radius": "52%",
+      "opacity": 0.95
+    },
+    {
+      "color": "#E098AC",
+      "at": "8% 4%",
+      "radius": "56%",
+      "opacity": 0.85
+    },
+    {
+      "color": "#C98FA6",
+      "at": "94% 8%",
+      "radius": "46%",
+      "opacity": 0.7
+    },
+    {
+      "color": "#441910",
+      "at": "98% 95%",
+      "radius": "54%",
+      "opacity": 0.35
+    },
+    {
+      "color": "#E098AC",
+      "at": "2% 97%",
+      "radius": "52%",
+      "opacity": 0.8
+    }
+  ]
+}

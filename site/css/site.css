@@ -1,0 +1,585 @@
+/* ============================================================
+   PORTFOLIO — interactive creative archive
+   Colours, faces and proportions come from the Design Kit:
+   content/palette.json and styles/gradient-ui.json.
+   ============================================================ */
+
+/* ---------- 1. Faces (served from design-kit/fonts) ---------- */
+@font-face{font-family:'Headspace Apercu';src:url('../../fonts/headspace/HeadspaceApercu-Light.otf') format('opentype');font-weight:300;font-display:swap}
+@font-face{font-family:'Headspace Apercu';src:url('../../fonts/headspace/HeadspaceApercu-Medium.otf') format('opentype');font-weight:500;font-display:swap}
+@font-face{font-family:'Manrope';src:url('../../fonts/manrope/Manrope-VariableFont_wght.ttf') format('truetype-variations');font-weight:200 800;font-display:swap}
+@font-face{font-family:'Alte Haas Grotesk';src:url('../../fonts/alte-haas/AlteHaasGroteskRegular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Alte Haas Grotesk';src:url('../../fonts/alte-haas/AlteHaasGroteskBold.ttf') format('truetype');font-weight:700;font-display:swap}
+
+/* ---------- 2. Decisions ---------- */
+:root{
+  --peony:#E098AC;      /* feature fill — never type */
+  --peony-deep:#C98FA6;
+  --lacquer:#441910;    /* accent, 15.08:1 */
+  --ink:#1E151C;        /* text */
+  --shell:#F1D3DF;      /* tint */
+  --paper:#FFFFFF;
+
+  --ink-70:rgba(30,21,28,.70);
+  --ink-45:rgba(30,21,28,.45);
+  --ink-14:rgba(30,21,28,.14);
+  --ink-07:rgba(30,21,28,.07);
+
+  --display:'Alte Haas Grotesk','Manrope',system-ui,sans-serif;
+  --body:'Headspace Apercu','Manrope',system-ui,-apple-system,sans-serif;
+
+  --gut:clamp(20px,5vw,96px);
+  --rail:min(1440px,100%);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ease-soft:cubic-bezier(.4,.1,.2,1);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--body);font-weight:300;font-size:16px;line-height:1.62;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+body.is-locked{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+em{font-style:normal;color:var(--lacquer)}
+::selection{background:var(--shell);color:var(--ink)}
+
+/* the paper: the kit's own mesh of round washes */
+body::before{
+  content:'';position:fixed;inset:-10% -10% -10% -10%;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(52% 52% at 44% 48%,rgba(255,255,255,.95),transparent 70%),
+    radial-gradient(56% 56% at 8% 4%,rgba(224,152,172,.85),transparent 72%),
+    radial-gradient(46% 46% at 94% 8%,rgba(201,143,166,.70),transparent 70%),
+    radial-gradient(54% 54% at 98% 95%,rgba(68,25,16,.35),transparent 72%),
+    radial-gradient(52% 52% at 2% 97%,rgba(224,152,172,.80),transparent 72%),
+    var(--paper);
+  filter:saturate(1.02);
+}
+.grain{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+}
+
+/* ---------- 3. Cursor ---------- */
+.cursor{position:fixed;left:0;top:0;z-index:120;pointer-events:none;mix-blend-mode:normal;opacity:0;transition:opacity .3s}
+.cursor.is-on{opacity:1}
+.cursor-dot,.cursor-ring{position:absolute;border-radius:50%;transform:translate(-50%,-50%)}
+.cursor-dot{width:6px;height:6px;background:var(--lacquer)}
+.cursor-ring{
+  width:34px;height:34px;border:1px solid rgba(68,25,16,.45);
+  transition:width .3s var(--ease),height .3s var(--ease),background .3s,border-color .3s;
+}
+.cursor.is-big .cursor-ring{width:84px;height:84px;background:rgba(241,211,223,.35);border-color:rgba(68,25,16,.3);backdrop-filter:blur(2px)}
+.cursor.is-big .cursor-dot{opacity:0}
+@media (pointer:coarse){.cursor{display:none}}
+
+/* ---------- 4. Nav ---------- */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:90;
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;
+  padding:18px var(--gut);
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  backdrop-filter:blur(10px);background:linear-gradient(rgba(255,255,255,.62),rgba(255,255,255,0));
+  transition:padding .4s var(--ease),background .4s;
+}
+.nav.is-stuck{padding:11px var(--gut);background:rgba(255,255,255,.72);box-shadow:0 1px 0 var(--ink-07)}
+.nav-mark{font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:-.02em;text-transform:none}
+.nav-mark span{color:var(--peony)}
+.nav-links{display:flex;justify-content:center;gap:clamp(14px,2vw,30px)}
+.nav-links a{position:relative;padding:4px 0;color:var(--ink-70);transition:color .3s}
+.nav-links a::after{content:'';position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--lacquer);transition:right .45s var(--ease)}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a:hover::after{right:0}
+.nav-meta{color:var(--ink-45);justify-self:end}
+@media (max-width:720px){.nav-meta{display:none}.nav-links{gap:12px;font-size:10px}}
+
+/* ---------- 5. Shared type ---------- */
+.eyebrow,.section-label{
+  font-weight:500;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--lacquer);margin:0 0 18px;
+}
+.section-label{display:inline-block;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.55);border:1px solid var(--ink-14);backdrop-filter:blur(6px)}
+.section-title{
+  font-family:var(--display);font-weight:700;letter-spacing:-.035em;line-height:.92;
+  font-size:clamp(38px,7vw,104px);margin:14px 0 20px;
+}
+.section-note{max-width:48ch;color:var(--ink-70);font-size:clamp(14px,1.1vw,17px);margin:0}
+.muted{color:var(--ink-45)}
+.section{padding:clamp(80px,12vh,160px) var(--gut);max-width:var(--rail);margin:0 auto}
+.section-head{margin-bottom:clamp(36px,6vh,76px)}
+
+/* reveals */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.is-in{opacity:1;transform:none}
+
+/* ---------- 6. Hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:112px var(--gut) 104px;overflow:hidden}
+.hero-mesh{
+  position:absolute;inset:-20%;pointer-events:none;
+  background:radial-gradient(40% 40% at 50% 42%,rgba(255,255,255,.9),transparent 70%);
+  animation:breathe 14s var(--ease-soft) infinite alternate;
+}
+@keyframes breathe{to{transform:scale(1.12) translateY(-2%)}}
+.hero-inner{position:relative;width:100%;max-width:var(--rail);text-align:center}
+.hero-title{margin:0;font-family:var(--display);font-weight:700;line-height:.8;letter-spacing:-.045em}
+.ht-line{display:flex;justify-content:center;gap:0}
+.ht-char{
+  display:inline-block;font-size:clamp(34px,13.2vw,228px);
+  background:linear-gradient(170deg,var(--ink) 18%,var(--lacquer) 52%,var(--peony) 104%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  transform:translateY(110%);opacity:0;
+  animation:charIn 1.15s var(--ease) forwards;
+}
+.ht-char:nth-child(1){animation-delay:.05s}.ht-char:nth-child(2){animation-delay:.11s}
+.ht-char:nth-child(3){animation-delay:.17s}.ht-char:nth-child(4){animation-delay:.23s}
+.ht-char:nth-child(5){animation-delay:.29s}.ht-char:nth-child(6){animation-delay:.35s}
+.ht-char:nth-child(7){animation-delay:.41s}.ht-char:nth-child(8){animation-delay:.47s}
+.ht-char:nth-child(9){animation-delay:.53s}
+@keyframes charIn{to{transform:none;opacity:1}}
+.hero-intro{font-size:clamp(15px,1.4vw,21px);max-width:46ch;margin:18px auto 0;color:var(--ink-70);transition-delay:.5s}
+.hero-cta{
+  margin-top:22px;display:inline-flex;align-items:center;gap:11px;
+  padding:14px 26px;border-radius:999px;border:1px solid var(--ink-14);
+  background:rgba(255,255,255,.55);backdrop-filter:blur(8px);
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  transition:transform .4s var(--ease),background .4s,border-color .4s,box-shadow .4s;
+}
+.hero-cta svg{width:17px;height:17px;transition:transform .4s var(--ease)}
+.hero-cta:hover{transform:translateY(-3px);background:#fff;border-color:rgba(68,25,16,.3);box-shadow:0 18px 40px -22px rgba(68,25,16,.55)}
+.hero-cta:hover svg{transform:translateX(5px)}
+
+/* hero stage holds the big folder, overlapping the headline */
+.hero-stage{position:relative;display:flex;justify-content:center;margin:clamp(26px,4vw,52px) auto 0;perspective:1500px}
+
+/* scroll cue */
+.scroll-cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:9px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-45)}
+.scroll-cue-rail{width:1px;height:48px;background:var(--ink-14);position:relative;overflow:hidden}
+.scroll-cue-dot{position:absolute;left:-1px;width:3px;height:14px;background:var(--lacquer);animation:cue 2.1s var(--ease-soft) infinite}
+@keyframes cue{0%{top:-16px}60%,100%{top:50px}}
+
+/* ---------- 7. The folder ---------- */
+.folder-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(26px,4vw,64px) clamp(20px,3vw,44px);
+}
+.folder-grid > :nth-child(4),.folder-grid > :nth-child(5){grid-column:span 1}
+@media (max-width:1100px){.folder-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.folder-grid{grid-template-columns:1fr}}
+
+.folder-card{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;perspective:1300px}
+.folder-3d{
+  position:relative;padding-top:7.5%;transform-style:preserve-3d;
+  transform:rotateX(calc(var(--rx,0deg) + 6deg)) rotateY(var(--ry,0deg));
+  transition:transform .7s var(--ease);
+}
+.folder-card.is-float .folder-3d{animation:floaty 7.5s var(--ease-soft) infinite alternate}
+.folder-card:nth-child(2n).is-float .folder-3d{animation-duration:8.6s;animation-delay:-1.8s}
+.folder-card:nth-child(3n).is-float .folder-3d{animation-duration:9.4s;animation-delay:-3.3s}
+@keyframes floaty{to{translate:0 -12px}}
+
+.fd-tab{
+  position:absolute;left:0;top:0;width:40%;height:11.5%;border-radius:22px 22px 0 0;
+  background:linear-gradient(150deg,var(--g1),color-mix(in srgb,var(--g1) 82%,var(--g2)));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5);
+  transform:translateZ(0);
+}
+.fd-body{
+  position:relative;aspect-ratio:1/.72;border-radius:6px 26px 26px 26px;transform-style:preserve-3d;
+  background:linear-gradient(152deg,var(--g1) 2%,color-mix(in srgb,var(--g1) 45%,var(--g2)) 46%,var(--g2) 100%);
+  box-shadow:0 56px 80px -50px rgba(68,25,16,.8);
+}
+
+/* what the folder holds: the piece, with two loose sheets behind it */
+.fd-papers{position:absolute;left:6%;right:6%;top:6%;height:44%;transform:translateZ(6px)}
+/* the loose sheets are glass here, not paper: they give the pocket depth
+   without competing with the work standing in front of them */
+.fd-sheet{
+  position:absolute;top:14%;width:40%;height:132%;border-radius:7px;
+  background:linear-gradient(172deg,rgba(255,255,255,.17),rgba(255,255,255,.05));
+  border:1px solid rgba(255,255,255,.26);
+  backdrop-filter:blur(2px);
+  transition:transform .7s var(--ease);
+}
+.fd-sheet.s1{left:0;transform:rotate(-6deg)}
+.fd-sheet.s2{right:0;transform:rotate(6deg)}
+.fd-shot{
+  position:absolute;left:50%;top:0;margin:0;width:56%;aspect-ratio:4/5;
+  border-radius:11px;overflow:hidden;background:#fff;border:1px solid rgba(255,255,255,.75);
+  transform:translateX(-50%) rotate(-1.2deg);
+  box-shadow:0 26px 40px -22px rgb(68 25 16 / 75%);
+  transition:transform .7s var(--ease),box-shadow .7s var(--ease);
+}
+.fd-shot img{width:100%;height:100%;object-fit:cover}
+.fd-play{
+  position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);
+  width:30%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;color:#fff;
+  background:rgba(30,21,28,.42);border:1px solid rgba(255,255,255,.6);backdrop-filter:blur(3px);
+  transition:background .4s,transform .5s var(--ease);
+}
+.fd-play svg{width:42%}
+.folder-card:hover .fd-shot{
+  transform:translateX(-50%) translateY(-11%) rotate(0deg) scale(1.04);
+  box-shadow:0 40px 54px -24px rgb(68 25 16 / 80%);
+}
+.folder-card:hover .fd-play{background:rgba(30,21,28,.6);transform:translate(-50%,-50%) scale(1.08)}
+.folder-card:hover .fd-sheet.s1{transform:rotate(-9deg) translateY(-7%)}
+.folder-card:hover .fd-sheet.s2{transform:rotate(9deg) translateY(-7%)}
+
+/* the glass pocket */
+.fd-front{
+  position:absolute;left:0;right:0;bottom:0;height:52%;border-radius:24px;
+  background:
+    linear-gradient(160deg,rgba(255,255,255,.34),rgba(255,255,255,.06) 52%,rgba(255,255,255,.16)),
+    linear-gradient(140deg,var(--g1) 4%,var(--g2) 98%);
+  border:1px solid rgba(255,255,255,.5);border-bottom:0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 -16px 40px -24px rgba(68,25,16,.7);
+  backdrop-filter:blur(16px) saturate(1.25);
+  transform:translateZ(26px);transform-origin:50% 100%;
+  transition:transform .8s var(--ease);overflow:hidden;
+}
+.fd-front::after{
+  content:'';position:absolute;inset:0;opacity:.5;
+  background:linear-gradient(118deg,transparent 34%,rgba(255,255,255,.3) 50%,transparent 62%);
+}
+.folder-card:hover .fd-front{transform:translateZ(40px) rotateX(-7deg)}
+.fd-go{
+  position:absolute;left:50%;bottom:11%;z-index:2;transform:translateX(-50%);
+  width:clamp(30px,3.4vw,46px);aspect-ratio:1;border-radius:50%;color:#fff;
+  border:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.16);
+  display:grid;place-items:center;backdrop-filter:blur(6px);
+  transition:background .4s,transform .5s var(--ease);
+}
+.fd-go svg{width:46%}
+.folder-card:hover .fd-go{background:rgba(255,255,255,.32);transform:translateX(-50%) scale(1.08)}
+
+/* opening */
+.folder-card.is-opening .fd-front{transform:translateZ(58px) rotateX(-74deg)}
+.folder-card.is-opening .fd-shot{transform:translateX(-50%) translateY(-62%) rotate(0deg) scale(1.1)}
+.folder-card.is-opening .fd-sheet.s1{transform:rotate(-13deg) translateY(-34%)}
+.folder-card.is-opening .fd-sheet.s2{transform:rotate(13deg) translateY(-34%)}
+
+/* caption under each folder */
+.folder-meta{margin-top:20px;display:flex;align-items:baseline;justify-content:space-between;gap:14px;border-top:1px solid var(--ink-14);padding-top:12px}
+.folder-meta h3{font-family:var(--display);font-weight:700;font-size:clamp(16px,1.5vw,21px);letter-spacing:-.025em;margin:0;line-height:1.1}
+.folder-meta p{margin:5px 0 0;font-size:12px;color:var(--ink-45);letter-spacing:.04em}
+.folder-meta .fm-year{font-size:11px;letter-spacing:.18em;color:var(--lacquer);white-space:nowrap}
+.folder-card:hover .folder-meta h3{color:var(--lacquer)}
+
+
+/* ---------- 8. About ---------- */
+.about-grid{display:grid;grid-template-columns:minmax(190px,.52fr) 1.48fr;gap:clamp(28px,5vw,80px);align-items:start}
+@media (max-width:900px){.about-grid{grid-template-columns:1fr}}
+.portrait-frame{
+  max-width:300px;
+  position:relative;aspect-ratio:2/3;border-radius:20px;overflow:hidden;
+  background:linear-gradient(160deg,rgba(255,255,255,.7),rgba(241,211,223,.65));
+  border:1px solid rgba(255,255,255,.7);backdrop-filter:blur(12px);
+  box-shadow:0 40px 70px -44px rgba(68,25,16,.7);
+  display:flex;align-items:center;justify-content:center;text-align:center;
+}
+/* the frame is cut to the photo's own 2:3, so nothing is cropped away */
+.portrait-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.portrait-watermark{position:absolute;right:-6%;bottom:-16%;font-family:var(--display);font-weight:700;font-size:clamp(150px,22vw,300px);line-height:1;color:rgba(68,25,16,.09);pointer-events:none}
+
+/* the tools she works in, under the copy */
+.about-tools{margin:30px 0 0}
+.tools-label{
+  margin:0 0 12px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink-45);font-weight:500;
+}
+.tool-row{list-style:none;display:flex;flex-wrap:wrap;gap:26px 30px;padding:0;margin:0}
+/* logo on top at its own colours, name under it: no tile, no plate */
+.tool-row li{display:flex;flex-direction:column;align-items:center;gap:9px;width:76px}
+.tool-mark{
+  width:42px;height:42px;display:grid;place-items:center;flex:0 0 auto;
+  color:#4C0315;font-family:var(--display);font-weight:700;font-size:30px;
+  letter-spacing:-.03em;line-height:1;
+}
+/* the mark is one colour, painted through a mask, so the file on disk keeps
+   its own fill and is never rewritten */
+.tool-mark.is-glyph::after{
+  content:'';width:100%;height:100%;background:var(--brand,#4C0315);
+  -webkit-mask:var(--glyph) center/contain no-repeat;
+          mask:var(--glyph) center/contain no-repeat;
+}
+.tool-mark.is-icon{object-fit:contain;border-radius:10px}
+.tool-name{font-size:11px;line-height:1.3;text-align:center;color:var(--ink-45)}
+.about-facts{list-style:none;margin:22px 0 0;padding:0;font-size:13px}
+.about-facts li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--ink-14)}
+.about-facts span{color:var(--ink-45);font-weight:500;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.about-lead{font-family:var(--display);font-weight:700;letter-spacing:-.035em;line-height:.98;font-size:clamp(30px,4.6vw,66px);margin:0 0 26px}
+.about-copy p{font-size:clamp(14px,1.15vw,18px);color:var(--ink-70);max-width:58ch;margin:0 0 18px}
+.about-copy .quote{border-left:2px solid var(--lacquer);padding-left:18px;color:var(--ink);font-size:clamp(15px,1.3vw,20px)}
+.about-tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:26px 0 0}
+.about-tags li{padding:7px 14px;border-radius:999px;border:1px solid var(--ink-14);background:rgba(255,255,255,.5);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+
+/* ---------- 9. The hero folder: a category menu ---------------- */
+/* Colours come from the five-colour palette: warm ivory #FDF5EF, soft baby
+   pink #FACBD2, warm beige #F3E3D7, dusty rose #D6A8B0, deep burgundy
+   #4C0315. The project folders ramp between the same stops, per category,
+   from BUCKET_GRADIENT in js/data.js. */
+/* Built like the reference object: a tab on the top left, one deep
+   gradient body, four paper notes standing in the pocket, and a
+   translucent front panel carrying the title and the way in. */
+.hero-folder{width:min(760px,92vw);margin:0 auto}
+.hf-3d{
+  position:relative;padding-top:7.5%;transform-style:preserve-3d;
+  transform:rotateX(calc(var(--rx,0deg) + 6deg)) rotateY(var(--ry,0deg));
+  transition:transform .8s var(--ease);
+  animation:floaty 8s var(--ease-soft) infinite alternate;
+}
+.hf-tab{
+  position:absolute;left:0;top:0;width:40%;height:11.5%;border-radius:22px 22px 0 0;
+  background:linear-gradient(150deg,#FACBD2,#E9B4BB);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55);
+}
+.hf-body{
+  position:relative;aspect-ratio:1/.72;border-radius:6px 26px 26px 26px;transform-style:preserve-3d;
+  background:linear-gradient(152deg,#FACBD2 2%,#D6A8B0 46%,#4C0315 100%);
+  box-shadow:0 70px 100px -58px rgba(76,3,21,.85);
+}
+
+/* the notes: four papers standing in the pocket, half of each tucked away */
+.hf-notes{
+  position:absolute;left:3.4%;right:3.4%;top:23.5%;display:flex;align-items:flex-start;gap:1.4%;
+  transform:translateZ(8px);perspective:760px;
+}
+.hf-note{
+  --pull:0%;--shift:0px;--sc:1;--rot:1;--rx:0deg;--ry:0deg;--shade:0;
+  position:relative;flex:1;aspect-ratio:1/1.38;padding:0;border:0;background:none;
+  transform-style:preserve-3d;
+  transform:
+    translate(var(--shift),calc(var(--pull) * -1))
+    rotate(calc(var(--tilt) * var(--rot)))
+    scale(var(--sc)) rotateX(var(--rx)) rotateY(var(--ry));
+}
+.hf-note:hover{z-index:3}
+.hf-paper{
+  position:absolute;inset:0;border-radius:9px;overflow:hidden;
+  display:flex;flex-direction:column;align-items:flex-start;gap:6px;
+  padding:11px 10px 9px;text-align:left;
+  background:
+    linear-gradient(168deg,rgba(255,255,255,.72),rgba(255,255,255,0) 52%),
+    var(--paper);
+  color:var(--lacquer);
+  box-shadow:
+    0 calc(8px + var(--shade) * 24px) calc(16px + var(--shade) * 30px) calc(-8px - var(--shade) * 6px)
+      rgb(68 25 16 / calc(34% + var(--shade) * 30%)),
+    0 1px 2px rgb(68 25 16 / 16%);
+  animation:noteFloat 7s var(--ease-soft) infinite alternate;
+  animation-delay:calc(var(--i) * -1.6s);
+}
+.hf-paper::after{ /* the tooth of the paper */
+  content:'';position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23p)' opacity='.16'/%3E%3C/svg%3E");
+}
+.hf-note-label{
+  position:relative;font-family:var(--display);font-weight:700;line-height:1.08;
+  font-size:clamp(9px,1.1vw,15px);letter-spacing:-.015em;hyphens:auto;
+}
+/* without the pointer loop — reduced motion, or a finger — the pocket still gives */
+@media (hover:hover){
+  .hf-note:focus-visible{outline:none}
+  .hf-note:focus-visible .hf-paper{box-shadow:0 30px 44px -14px rgb(68 25 16 / 58%)}
+}
+/* the icon sits directly under the label, because only the top of each note
+   clears the pocket — anything pushed to the foot of the card is hidden */
+.hf-note-icon{
+  position:relative;margin-top:2px;width:100%;display:grid;place-items:center;
+}
+.hf-note-icon img{
+  width:84%;max-width:84px;height:auto;
+  filter:drop-shadow(0 4px 6px rgb(76 3 21 / 14%));
+}
+
+.hf-note.is-out{
+  transition:transform .55s var(--ease),opacity .55s var(--ease);
+  transform:translateY(-124%) rotate(0deg) scale(1.1);opacity:0;
+}
+@keyframes noteFloat{to{transform:translateY(-6px)}}
+
+/* On a phone five notes in a row are narrow, so the card drops its icon and
+   the label turns to read downwards. The row and its physics stay as they are. */
+@media (max-width:760px){
+  .hf-body{aspect-ratio:1/.86}
+  .hf-notes{top:20%}
+  .hf-note{aspect-ratio:1/2.3}
+  .hf-paper{padding:9px 5px;align-items:stretch;justify-content:center}
+  .hf-note-icon{display:none}
+  .hf-note-label{
+    writing-mode:vertical-rl;height:100%;max-height:100%;
+    font-size:10px;letter-spacing:0;line-height:1.22;
+  }
+  .hf-front{height:44%}
+}
+
+/* loose sheets piled in behind the notes, so the folder reads as full */
+.hf-stack{position:absolute;left:5%;right:5%;top:20%;height:28%;transform:translateZ(4px)}
+.hf-sheet{
+  position:absolute;top:0;width:43%;border-radius:7px;
+  background:linear-gradient(172deg,#FFFDFB,#F4ECE6);
+  box-shadow:0 12px 22px -14px rgb(68 25 16 / 55%),0 1px 1px rgb(68 25 16 / 12%);
+}
+.hf-sheet::after{ /* ruled lines, the way a sheet catches the light */
+  content:'';position:absolute;left:11%;right:11%;top:14%;height:1px;background:rgba(68,25,16,.07);
+  box-shadow:0 7px 0 rgba(68,25,16,.055),0 14px 0 rgba(68,25,16,.045);
+}
+.hf-sheet.p1{left:2%;height:150%;transform:rotate(-5deg)}
+.hf-sheet.p2{left:30%;height:162%;transform:rotate(1.6deg)}
+.hf-sheet.p3{left:56%;height:144%;transform:rotate(5.5deg)}
+
+/* the front panel */
+.hf-front{
+  position:absolute;left:0;right:0;bottom:0;height:52%;border-radius:24px;
+  background:
+    linear-gradient(160deg,rgba(255,255,255,.34),rgba(255,255,255,.06) 52%,rgba(255,255,255,.16)),
+    linear-gradient(140deg,#FACBD2 4%,#4C0315 98%);
+  border:1px solid rgba(255,255,255,.5);border-bottom:0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 -16px 40px -24px rgba(68,25,16,.7);
+  backdrop-filter:blur(16px) saturate(1.25);
+  transform:translateZ(26px);overflow:hidden;
+}
+.hf-front::after{
+  content:'';position:absolute;inset:0;opacity:.55;
+  background:linear-gradient(118deg,transparent 34%,rgba(255,255,255,.3) 50%,transparent 62%);
+}
+.hf-go{
+  position:absolute;left:50%;bottom:9%;z-index:2;transform:translateX(-50%);
+  width:clamp(42px,5.2vw,58px);aspect-ratio:1;border-radius:50%;color:#fff;
+  border:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.16);
+  display:grid;place-items:center;backdrop-filter:blur(6px);
+  transition:background .4s,transform .4s var(--ease);
+}
+.hf-go svg{width:46%}
+.hf-go:hover{background:rgba(255,255,255,.3);transform:translateX(-50%) translateY(3px)}
+
+.empty-note{
+  margin:0;padding:34px;border-radius:20px;text-align:center;color:var(--ink-45);
+  background:rgba(255,255,255,.5);border:1px dashed var(--ink-14);
+}
+
+/* ---------- 10. Contact ---------- */
+.contact{padding-bottom:clamp(40px,6vh,70px)}
+.contact-inner{max-width:var(--rail);margin:0 auto}
+.contact-title{font-family:var(--display);font-weight:700;letter-spacing:-.04em;line-height:.9;font-size:clamp(44px,10vw,160px);margin:14px 0 18px}
+.contact-note{max-width:40ch;color:var(--ink-70);margin:0 0 clamp(26px,4vw,48px)}
+.contact-links{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink-14)}
+.contact-links a{display:flex;align-items:baseline;gap:clamp(12px,4vw,60px);padding:clamp(14px,2vw,24px) 0;border-bottom:1px solid var(--ink-14);transition:padding-left .5s var(--ease),color .4s}
+.contact-links a:hover{padding-left:16px;color:var(--lacquer)}
+.cl-label{flex:0 0 clamp(90px,12vw,170px);font-weight:500;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-45)}
+.cl-value{font-family:var(--display);font-weight:700;font-size:clamp(17px,2.4vw,36px);letter-spacing:-.025em;word-break:break-word}
+
+/* ---------- 11. Project sheet overlay ---------- */
+.sheet{position:fixed;inset:0;z-index:110;visibility:hidden;pointer-events:none}
+.sheet.is-open{visibility:visible;pointer-events:auto}
+.sheet-scrim{position:absolute;inset:0;background:rgba(30,21,28,.52);backdrop-filter:blur(10px);opacity:0;transition:opacity .5s var(--ease)}
+.sheet.is-open .sheet-scrim{opacity:1}
+.sheet-panel{
+  position:absolute;inset:clamp(10px,3vh,46px) clamp(10px,4vw,80px);
+  overflow:auto;overscroll-behavior:contain;border-radius:26px;
+  background:linear-gradient(170deg,rgba(255,255,255,.96),rgba(253,246,248,.94));
+  border:1px solid rgba(255,255,255,.8);
+  box-shadow:0 70px 120px -60px rgba(68,25,16,.8);
+  transform:translateY(42px) scale(.985);opacity:0;
+  transition:transform .7s var(--ease),opacity .5s var(--ease);
+}
+.sheet.is-open .sheet-panel{transform:none;opacity:1}
+.sheet-close,.sheet-nav{position:absolute;z-index:3;opacity:0;transition:opacity .4s .2s}
+.sheet.is-open .sheet-close,.sheet.is-open .sheet-nav{opacity:1}
+.sheet-close{top:clamp(20px,4vh,60px);right:clamp(22px,5vw,96px);width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.9);border:1px solid var(--ink-14);display:grid;place-items:center;box-shadow:0 14px 26px -16px rgba(68,25,16,.6);background:#fff}
+.sheet-close svg{width:19px;height:19px}
+.sheet-nav{bottom:clamp(18px,3vh,52px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:16px;padding:9px 16px;border-radius:999px;background:#fff;border:1px solid var(--ink-14);font-size:11px;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 18px 40px -18px rgba(68,25,16,.75)}
+.sheet-nav button{padding:4px 8px;border-radius:999px;transition:background .3s,color .3s}
+.sheet-nav button:hover{background:var(--shell);color:var(--lacquer)}
+.sheet-nav span{color:var(--ink-45)}
+
+.sp-hero{padding:clamp(46px,7vw,92px) clamp(22px,6vw,86px) clamp(20px,3vw,34px);max-width:1100px}
+.sp-kicker{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.sp-kicker span{padding:6px 13px;border-radius:999px;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--ink-14);color:var(--lacquer);background:rgba(255,255,255,.6)}
+.sp-title{font-family:var(--display);font-weight:700;letter-spacing:-.04em;line-height:.94;font-size:clamp(34px,6vw,86px);margin:0}
+.sp-blurb{margin:16px 0 0;font-size:clamp(15px,1.5vw,22px);color:var(--ink-70);max-width:44ch}
+
+/* the stage. Every image and every film keeps its own proportions:
+   `object-fit:contain` inside a box the file's own width and height set. */
+.sp-stage{padding:0 clamp(22px,6vw,86px)}
+.sp-stage img,.sp-stage video{
+  display:block;width:100%;height:auto;border-radius:18px;
+  box-shadow:0 46px 80px -46px rgba(68,25,16,.8);background:rgba(255,255,255,.6);
+}
+.sp-still img{max-height:74vh;object-fit:contain;margin:0 auto;width:auto;max-width:100%}
+.sp-film video{max-height:74vh;object-fit:contain;background:#1E151C;margin:0 auto;width:auto;max-width:100%}
+
+/* before and after, side by side and the same height, so the pair reads
+   as one move rather than two pictures */
+.sp-compare{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2.4vw,34px);align-items:start}
+.sp-side{margin:0;min-width:0}
+/* width:auto keeps the element box the picture's own shape, so there is no
+   letterbox and nothing to stretch */
+.sp-side img{width:auto;max-width:100%;max-height:58vh;margin:0 auto}
+.sp-side.is-before img{opacity:.92;filter:saturate(.92)}
+.sp-side figcaption,.sp-cell figcaption{
+  display:flex;align-items:center;gap:10px;margin-top:13px;
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-45);
+}
+.sp-step{
+  display:grid;place-items:center;width:22px;height:22px;border-radius:50%;flex:none;
+  background:var(--shell);color:var(--lacquer);font-size:9.5px;letter-spacing:.06em;
+}
+@media (max-width:720px){.sp-compare{grid-template-columns:1fr}}
+
+/* the stills or shots a piece was built from, as a strip under it */
+.sp-strip-block{padding:clamp(34px,5vw,62px) clamp(22px,6vw,86px) 0}
+.sp-strip-block h5,.sp-notes h5{
+  font-weight:500;font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--lacquer);margin:0 0 14px;padding-bottom:11px;border-bottom:1px solid var(--ink-14);
+}
+.sp-strip-note{margin:0 0 20px;font-size:13px;color:var(--ink-45);max-width:46ch}
+.sp-strip{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:clamp(10px,1.6vw,20px)}
+.sp-cell{margin:0;min-width:0}
+.sp-cell img,.sp-cell video{
+  display:block;width:100%;height:auto;border-radius:12px;background:#1E151C;
+  box-shadow:0 22px 38px -26px rgba(68,25,16,.8);
+  transition:transform .5s var(--ease),box-shadow .5s var(--ease);
+}
+/* a tall frame — a phone mockup — shrinks to fit rather than running the
+   strip off the page; width:auto keeps the box its own shape, so nothing
+   is cropped or stretched */
+.sp-cell img{width:auto;max-width:100%;max-height:42vh;margin:0 auto;background:none}
+.sp-cell .sp-clip{display:block;cursor:pointer}
+@media (hover:hover) and (pointer:fine){
+  .sp-cell:hover img,.sp-cell:hover video{transform:translateY(-4px) scale(1.015);box-shadow:0 30px 46px -24px rgba(68,25,16,.85)}
+  .sp-cell:hover figcaption{color:var(--lacquer)}
+}
+.sp-cell figcaption{transition:color .4s}
+@media (max-width:980px){.sp-strip{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.sp-strip{grid-template-columns:repeat(2,1fr)}}
+
+/* about, the tools, and how it was made */
+.sp-notes{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,3.4vw,56px) clamp(24px,4vw,64px);
+  padding:clamp(34px,5vw,62px) clamp(22px,6vw,86px) clamp(80px,10vw,120px);max-width:1180px;
+}
+.sp-notes .sp-wide{grid-column:1 / -1}
+.sp-notes p{margin:0;font-size:clamp(14px,1.2vw,17px);line-height:1.72;color:var(--ink-70);max-width:52ch}
+.sp-tools{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sp-tools li{
+  padding:7px 14px;border-radius:999px;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+  background:var(--shell);color:var(--lacquer);border:1px solid rgba(68,25,16,.14);
+}
+@media (max-width:720px){.sp-notes{grid-template-columns:1fr}}
+
+/* ---------- 12. Motion opt-out ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  .ht-char{transform:none;opacity:1}
+  .reveal{opacity:1;transform:none}
+  .hf-note:hover,.hf-note:focus-visible{--pull:40%;--sc:1.06;--rot:.25}
+}
+@media (max-width:620px){
+  .fd-front{backdrop-filter:blur(8px)}
+  .grain{opacity:.3}
+}
