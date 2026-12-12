@@ -1,0 +1,138 @@
+/* ============================================================
+   Deck — the portfolio's own palette, faces and proportions.
+   One slide is 1600x900 design pixels; print at that ratio.
+   ============================================================ */
+@font-face{font-family:'Headspace Apercu';src:url('../fonts/headspace/HeadspaceApercu-Light.otf') format('opentype');font-weight:300}
+@font-face{font-family:'Headspace Apercu';src:url('../fonts/headspace/HeadspaceApercu-Medium.otf') format('opentype');font-weight:500}
+@font-face{font-family:'Alte Haas Grotesk';src:url('../fonts/alte-haas/AlteHaasGroteskRegular.ttf') format('truetype');font-weight:400}
+@font-face{font-family:'Alte Haas Grotesk';src:url('../fonts/alte-haas/AlteHaasGroteskBold.ttf') format('truetype');font-weight:700}
+
+:root{
+  --peony:#E098AC; --lacquer:#441910; --ink:#1E151C; --shell:#F1D3DF;
+  --burgundy:#4C0315; --ivory:#FDF5EF; --pink:#FACBD2; --beige:#F3E3D7; --rose:#D6A8B0;
+  --ink-70:rgba(30,21,28,.70); --ink-45:rgba(30,21,28,.45); --ink-14:rgba(30,21,28,.14);
+  --display:'Alte Haas Grotesk',system-ui,sans-serif;
+  --body:'Headspace Apercu',system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#C9A6B4}
+img{display:block;max-width:100%}
+
+.slide{
+  position:relative;width:1600px;height:900px;overflow:hidden;
+  padding:84px 96px;margin:0 auto 24px;
+  font-family:var(--body);font-weight:300;color:var(--ink);font-size:19px;line-height:1.6;
+  display:flex;flex-direction:column;
+  /* the kit's own mesh, the same one the site stands on */
+  background:
+    radial-gradient(52% 52% at 44% 48%,rgba(255,255,255,.95),transparent 70%),
+    radial-gradient(56% 56% at 8% 4%,rgba(224,152,172,.85),transparent 72%),
+    radial-gradient(46% 46% at 94% 8%,rgba(201,143,166,.70),transparent 70%),
+    radial-gradient(54% 54% at 98% 95%,rgba(68,25,16,.35),transparent 72%),
+    radial-gradient(52% 52% at 2% 97%,rgba(224,152,172,.80),transparent 72%),
+    #fff;
+}
+
+/* ---------- shared marks ---------- */
+.eyebrow{
+  margin:0 0 18px;font-size:12px;font-weight:500;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--ink-45);
+}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.025em;line-height:1.02;margin:0}
+h2{font-size:58px}
+h3{font-size:26px;letter-spacing:-.02em}
+.lead{font-size:64px;margin-bottom:34px}
+.big{font-size:150px;letter-spacing:-.045em;line-height:.9}
+.blurb{margin:10px 0 0;color:var(--ink-70);font-size:20px;max-width:46ch}
+.meta{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-45);margin:0}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:16px 0 0}
+.chips li{
+  padding:6px 14px;border-radius:999px;border:1px solid var(--ink-14);
+  background:rgba(255,255,255,.55);font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+}
+.process{
+  margin:auto 0 0;padding-top:20px;border-top:1px solid var(--ink-14);
+  color:var(--ink-70);font-size:17px;max-width:112ch;
+}
+
+/* ---------- 1. cover ---------- */
+.s-cover{justify-content:center}
+.s-cover .big{margin:0 0 40px}
+.cover-row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.lede{margin:0;font-size:22px;line-height:1.5;color:var(--ink-70)}
+
+/* ---------- 2. about ---------- */
+.s-about{flex-direction:row;align-items:center;gap:74px}
+.s-about .portrait{margin:0;width:400px;flex:0 0 auto}
+.s-about .portrait img{border-radius:20px;width:100%}
+.about-text h2{font-size:56px;margin-bottom:24px}
+.about-text p{margin:0 0 16px;color:var(--ink-70);max-width:52ch}
+.tags{list-style:none;display:flex;gap:9px;padding:0;margin:26px 0 0}
+.tags li{
+  padding:7px 15px;border-radius:999px;border:1px solid var(--ink-14);
+  background:rgba(255,255,255,.5);font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+}
+
+/* ---------- 3. approach ---------- */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;max-width:1180px}
+.two p{margin:0;color:var(--ink-70)}
+.tools{list-style:none;display:flex;gap:44px;padding:0;margin:auto 0 0}
+.tools li{display:flex;flex-direction:column;align-items:center;gap:12px;width:112px;text-align:center;font-size:13px;color:var(--ink-45)}
+.tm{width:56px;height:56px;display:grid;place-items:center;object-fit:contain;border-radius:12px}
+.tm.glyph::after{
+  content:'';width:100%;height:100%;background:var(--b);
+  -webkit-mask:var(--g) center/contain no-repeat;mask:var(--g) center/contain no-repeat;
+}
+.tm.letter{font-family:var(--display);font-weight:700;font-size:38px;color:var(--burgundy)}
+
+/* ---------- 4. categories ---------- */
+.cats{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:26px;padding:0;margin:auto 0}
+.cats li{
+  background:var(--paper);border-radius:18px;padding:26px 28px 24px;
+  border:1px solid rgba(255,255,255,.8);display:flex;flex-direction:column;gap:10px;
+  box-shadow:0 18px 30px -22px rgba(76,3,21,.4);
+}
+.cats img{height:76px;width:auto;margin-bottom:4px}
+.cats p{margin:0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-45)}
+
+/* ---------- project slides ---------- */
+.p-head{margin-bottom:26px}
+.p-head h2{font-size:54px}
+
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:40px;flex:1;min-height:0}
+.compare figure{margin:0;display:flex;flex-direction:column;gap:12px;min-height:0}
+.compare img{
+  flex:1;min-height:0;width:auto;max-width:100%;object-fit:contain;
+  margin:0 auto;border-radius:12px;
+}
+figcaption{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-45);text-align:center}
+
+.work{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;flex:1;min-height:0}
+.work .main{margin:0;min-height:0;display:flex}
+.work .main img{width:auto;max-width:100%;max-height:100%;object-fit:contain;margin:auto;border-radius:14px}
+.strip{display:flex;flex-direction:column;gap:14px;min-height:0}
+.strip-title{margin:0;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-45)}
+.cells{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;flex:1;min-height:0}
+.cells figure{margin:0;min-height:0;display:flex}
+.cells img{width:auto;max-width:100%;max-height:100%;object-fit:contain;margin:auto;border-radius:9px}
+
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:56px;flex:1;min-height:0}
+.pair.one{grid-template-columns:1fr 1fr}
+.pair > div{display:flex;flex-direction:column;gap:14px;min-height:0}
+.pair figure{margin:0;flex:1;min-height:0;display:flex}
+.pair figure img{width:auto;max-width:100%;max-height:100%;object-fit:contain;margin:auto;border-radius:14px}
+.pair .wide{align-self:center;margin:0;border:0;padding:0}
+
+/* ---------- last ---------- */
+.s-end{flex-direction:row;align-items:center;justify-content:space-between;gap:80px}
+.s-end .big{font-size:104px;margin:0 0 30px}
+.url{font-family:var(--display);font-weight:700;font-size:28px;color:var(--burgundy);margin:0 0 16px;letter-spacing:-.01em}
+.qr{margin:0;flex:0 0 auto;background:#fff;padding:26px;border-radius:22px;box-shadow:0 24px 44px -28px rgba(76,3,21,.55)}
+.qr svg{width:300px;height:300px;display:block}
+
+@page{size:1600px 900px;margin:0}
+@media print{
+  html,body{background:#fff}
+  .slide{margin:0;break-after:page;page-break-after:always}
+  .slide:last-child{break-after:auto;page-break-after:auto}
+}
