@@ -401,20 +401,23 @@ body::before{
 }
 @keyframes noteFloat{to{transform:translateY(-6px)}}
 
-/* On a phone five notes in a row are narrow, so the card drops its icon and
-   the label turns to read downwards. The row and its physics stay as they are. */
+/* On a phone the six notes are narrow, but they keep the arrangement of the
+   wide screen: label over sticker. Only the sizes change. */
 @media (max-width:760px){
-  .hf-body{aspect-ratio:1/.86}
-  .hf-notes{top:20%}
-  .hf-note{aspect-ratio:1/2.3}
-  /* the foot of every note is tucked behind the pocket, so the text column
-     stops above it: without this the last letters sit under the front panel */
-  .hf-paper{padding:9px 4px 78%;align-items:stretch;justify-content:flex-start}
-  .hf-note-icon{display:none}
+  .hf-body{aspect-ratio:1/.92}
+  .hf-notes{top:17.5%;gap:1%}
+  .hf-note{aspect-ratio:1/2.25}
+  /* the same arrangement as on a wide screen, label over sticker; the foot of
+     each note is behind the pocket, so that depth is reserved */
+  .hf-paper{padding:7px 3px 44%;align-items:stretch;justify-content:flex-start;gap:4px}
   .hf-note-label{
-    writing-mode:vertical-rl;height:100%;max-height:100%;
-    font-size:8.8px;letter-spacing:-.012em;line-height:1.18;
+    /* the size follows the width, so a long word hyphenates rather than
+       snapping mid-letter the way overflow-wrap:anywhere broke it */
+    font-size:clamp(6.3px,1.8vw,9px);letter-spacing:-.025em;line-height:1.2;
+    hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;
   }
+  .hf-note-icon{margin-top:1px}
+  .hf-note-icon img{width:100%;max-width:54px}
   .hf-front{height:44%}
 }
 

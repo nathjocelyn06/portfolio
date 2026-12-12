@@ -81,7 +81,9 @@ h3{font-size:26px;letter-spacing:-.02em}
   box-shadow:0 26px 48px -30px rgba(76,3,21,.55);
 }
 .cover-card .qr{margin:0 0 18px;padding:0;background:none;box-shadow:none}
-.cover-card .qr svg{width:264px;height:264px;display:block}
+/* the address under it is wider than the code, so the code is centred in the
+   card rather than left against its edge */
+.cover-card .qr svg{width:264px;height:264px;display:block;margin:0 auto}
 .url{display:block;font-family:var(--display);font-weight:700;font-size:19px;color:var(--burgundy);margin:0 0 6px;letter-spacing:-.01em}
 .cover-card .meta{display:block}
 
